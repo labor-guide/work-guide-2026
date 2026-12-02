@@ -307,7 +307,7 @@ D.areas.forEach(function(a, ai){
   h.innerHTML = '<p style="color:var(--accent)">'+esc(a.name)+'</p>';
   box.appendChild(h);
   for(var i=range[0]; i<range[1]; i++){
-    var it = D.items[i], idx = i;
+    let it = D.items[i], idx = i;
     var d = document.createElement('div'); d.className='aitem';
     var s = '<p><span class="no">'+esc(it.no)+'</span>'+esc(it.t)+'</p>';
     if(it.h) s += '<p class="hint">'+esc(it.h)+'</p>';
