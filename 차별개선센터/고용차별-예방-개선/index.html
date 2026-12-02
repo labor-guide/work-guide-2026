@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차별개선센터 · 고용차별 예방·개선</title>
+<style>:root{
+  --accent:#1b3f7a;
+  --ink:#15202e;
+  --muted:#5c6878;
+  --line:#dde3ec;
+  --soft:#f5f7fb;
+  --warn:#8a4b00;
+  --warnbg:#fdf4e6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:#fff;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+  font-size:17px;line-height:1.75;word-break:keep-all;
+}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px 72px}
+a{color:var(--accent)}
+.top{padding:26px 0 14px;border-bottom:4px solid var(--accent);margin-bottom:20px}
+.eyebrow{margin:0 0 6px;font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+h1{margin:0 0 10px;font-size:1.6rem;line-height:1.35;letter-spacing:-.02em}
+.top p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.65}
+.back{display:inline-block;margin:0 0 14px;font-size:.92rem;font-weight:700;text-decoration:none;color:var(--accent)}
+h2{margin:0 0 12px;font-size:1.16rem;line-height:1.45}
+h3{margin:20px 0 8px;font-size:1rem;line-height:1.5}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:1.3em}
+li{margin:0 0 8px}
+small{font-size:.84rem}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px 18px;margin:0 0 16px}
+.card.tight{padding:16px 16px 6px}
+.note{background:var(--soft);border-radius:10px;padding:13px 15px;margin:0 0 14px;font-size:.94rem;color:#33404f;line-height:1.7}
+.note.warn{background:var(--warnbg);color:var(--warn)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:50px;padding:12px 18px;border-radius:12px;border:1.5px solid var(--line);
+  background:#fff;color:var(--ink);font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;
+}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{min-height:44px;padding:9px 14px;font-size:.92rem;border-radius:10px}
+.btn:active{opacity:.85}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+label.fld{display:block;margin:0 0 12px}
+label.fld span{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin:0 0 5px}
+input[type=text],select,textarea{
+  width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:1rem;color:var(--ink);background:#fff;
+}
+textarea{min-height:96px;line-height:1.6}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr}
+@media(min-width:560px){.g3{grid-template-columns:1fr 1fr 1fr}}
+.pick{
+  display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;
+  min-height:60px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;
+  background:#fff;color:var(--ink);font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;line-height:1.4;
+}
+.pick small{font-weight:400;color:var(--muted);font-size:.82rem;line-height:1.4}
+.pick[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.pick .nat{font-size:1.02rem}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700;margin:0 4px 4px 0}
+.sit{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(min-width:560px){.sit{grid-template-columns:1fr 1fr 1fr}}
+.sit button{min-height:88px}
+.kv{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.97rem}
+.kv:first-child{border-top:0}
+.kv b{flex:0 0 5.6em;font-weight:700;color:#25303f}
+.kv span{flex:1 1 auto}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+.chk:first-of-type{border-top:0}
+.chk input{width:24px;height:24px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--accent)}
+.chk span{font-size:.98rem;line-height:1.6}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q>p{margin:0 0 8px;font-weight:700;font-size:1rem;line-height:1.55}
+.q .hint{margin:0 0 8px;font-size:.86rem;color:var(--muted);font-weight:400}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.scale label{display:flex;flex-direction:column;align-items:center;gap:3px;border:1.5px solid var(--line);border-radius:9px;padding:7px 2px;font-size:.74rem;color:var(--muted);cursor:pointer;text-align:center;line-height:1.3}
+.scale input{width:19px;height:19px;accent-color:var(--accent)}
+.scale label:has(input:checked){border-color:var(--accent);background:var(--soft);color:var(--ink);font-weight:700}
+.opts{display:grid;gap:6px}
+.opts label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;font-size:.95rem;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto}
+.opts label:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 0 8px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.notice{border:1.5px solid var(--accent);border-radius:14px;padding:20px 18px;margin:0 0 16px}
+.notice .lead{font-size:1.12rem;font-weight:700;line-height:1.55;margin:0 0 12px}
+.notice .head{font-size:.9rem;font-weight:700;color:var(--accent);margin:0 0 6px}
+.notice ol{padding-left:1.25em}
+.notice li{font-size:1.02rem;margin-bottom:9px;line-height:1.7}
+.contact{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:12px 13px;font-weight:700;font-size:.97rem;line-height:1.65;margin:0 0 12px}
+.mini{font-size:.82rem;color:var(--muted);line-height:1.6;margin:0}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:0 0 12px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;line-height:1.6}
+th{background:var(--soft);font-size:.86rem}
+details{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:0 0 10px}
+details summary{cursor:pointer;font-weight:700;padding:13px 0;font-size:.97rem;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";float:right;color:var(--accent);font-weight:700}
+details[open] summary::after{content:"−"}
+details .body{padding:0 0 12px;font-size:.95rem}
+.step{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.step .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.step .t{flex:1 1 auto;font-size:.97rem}
+.step .t b{display:block;margin:0 0 2px}
+.step .t span{color:#3d4a5c;font-size:.92rem}
+.score{font-size:2rem;font-weight:800;color:var(--accent);line-height:1.2}
+.area{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.94rem}
+.area:first-of-type{border-top:0}
+.area b{flex:0 0 6.6em}
+.area .bar{flex:1 1 auto;margin:0}
+.area em{flex:0 0 auto;font-style:normal;font-weight:700;font-size:.84rem;color:var(--accent)}
+footer{margin:32px 0 0;padding-top:16px;border-top:1px solid var(--line);color:#697585;font-size:.82rem;line-height:1.75}
+footer p{margin:0 0 6px}
+.credit{font-size:.86rem;color:#3d4a5c;line-height:1.75}
+.tiles{display:grid;gap:14px}
+@media(min-width:620px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{display:block;border:1px solid var(--line);border-radius:15px;padding:20px 18px;text-decoration:none;color:inherit}
+.tile:hover{border-color:var(--accent)}
+.tile h2{font-size:1.1rem;margin:0 0 6px;color:var(--accent)}
+.tile p{margin:0 0 10px;font-size:.94rem;color:#3d4a5c;line-height:1.7}
+.tile .go{font-size:.9rem;font-weight:700;color:var(--accent)}
+@media print{
+  body{font-size:11.5pt;line-height:1.6}
+  .wrap{max-width:none;padding:0}
+  .noprint{display:none!important}
+  .card,.notice,details{border:1px solid #999;break-inside:avoid;padding:10px 12px;margin:0 0 10px}
+  .top{border-bottom:2px solid #333;padding:0 0 8px;margin:0 0 10px}
+  a{color:#000;text-decoration:none}
+  .note,.contact,.tag,th{background:#fff!important}
+  .note,.contact{border:1px solid #999}
+  .step .n{background:#fff;color:#000;border:1px solid #333}
+  .sit,.grid,.scale{display:none}
+  footer{border-top:1px solid #999}
+  h1{font-size:15pt}
+  h2{font-size:12.5pt}
+  .notice .lead{font-size:12pt}
+}
+</style>
+<style>
+:root{--accent:#1d3557}
+.aitem{padding:14px 0;border-top:1px solid var(--line)}
+.aitem:first-of-type{border-top:0}
+.aitem .no{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent);background:var(--soft);border-radius:6px;padding:1px 7px;margin-right:6px}
+.aitem>p{margin:0 0 6px;font-size:.98rem;line-height:1.65}
+.aitem .hint{margin:0 0 8px;font-size:.84rem;color:var(--muted)}
+.citem{padding:12px 0;border-top:1px solid var(--line)}
+.citem:first-of-type{border-top:0}
+.citem p{margin:0 0 4px;font-size:.97rem;font-weight:700;line-height:1.6}
+.citem .why{margin:0 0 8px;font-size:.85rem;color:var(--muted);font-weight:400}
+.edu h3{color:var(--accent);margin:18px 0 6px}
+.edu p{margin:0 0 10px;font-size:.97rem}
+.edu .cue{background:var(--soft);border-radius:10px;padding:10px 13px;font-size:.92rem;margin:0 0 10px}
+.edu .clock{float:right;font-size:.8rem;font-weight:700;color:var(--muted)}
+@media print{ textarea{min-height:56px;border:1px solid #999} .aitem,.citem{break-inside:avoid} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back noprint" href="../../">← 전체 목록</a>
+    <p class="eyebrow">차별개선센터 · 차별없는일터지원단</p>
+    <h1>고용차별 예방·개선</h1>
+    <p>이 페이지는 차별개선센터가 바로 쓰실 수 있도록 만든 실습 결과물입니다.</p>
+  </header>
+
+  <p class="note noprint">사업장 자가 점검 21문항, 바로 쓰는 개선 문구, 상담 질문지, 강사 없이 읽는 10분 교육 자료를 한 페이지에 담았습니다. 점검 결과는 인쇄해 내부 보고에 그대로 쓰실 수 있습니다.</p>
+
+  <section class="card">
+    <h2>1. 사업장 자가 점검 <small style="font-weight:400;color:#5c6878">6개 영역 21문항 · 약 3분</small></h2>
+    <div class="bar noprint"><i id="pBar"></i></div>
+    <p class="mini noprint" id="pCount" style="margin-bottom:12px">0 / 21 응답</p>
+    <div id="items"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn primary" id="runBtn">결과 보기</button>
+      <button class="btn" id="resetBtn">처음부터</button>
+    </div>
+    <p class="mini" style="margin-top:10px">‘해당 없음’은 계산에서 빠집니다. 이 점검은 법적 판단이 아니며, 답은 저장되지 않습니다.</p>
+  </section>
+
+  <section id="res" hidden>
+    <div class="notice" id="resBody"></div>
+    <div class="row noprint">
+      <button class="btn primary sm" id="copyBtn">결과 복사</button>
+      <button class="btn sm" id="printBtn">인쇄·PDF</button>
+      <button class="btn sm" id="callBtn">상담 문의 1588-2089</button>
+    </div>
+    <div id="copyPanel" class="noprint" hidden><textarea id="copyArea" readonly></textarea></div>
+  </section>
+
+  <section class="card">
+    <h2>2. 개선 문구 <small style="font-weight:400;color:#5c6878">사내 규정·공지에 그대로</small></h2>
+    <p class="mini" style="margin-bottom:12px">영역 대표 문구는 사규·취업규칙에, 문항별 문구는 공지·안내문에 쓰기 좋습니다.</p>
+    <div id="sents"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. 상담·신고 절차</h2>
+    <p>차별없는일터지원단은 노사발전재단이 운영하는 고용차별 예방 및 개선 전문기구입니다. 진단, 개선지원(컨설팅), 상담, 예방교육을 무료로 제공합니다.</p>
+    <div class="kv"><b>상담</b><span>1588-2089 (국번 없이) · 전국 어디서나 가까운 지역 센터로 연결됩니다. 서울·인천·대전·대구·경남(창원)·전북(전주) 6개 지역에서 운영합니다.</span></div>
+    <div class="kv"><b>온라인 교육</b><span>고용차별예방 온라인 학습실(nosaedu.kacnet.co.kr)에서 무료로 들으실 수 있습니다.</span></div>
+    <div class="kv"><b>법적 구제</b><span>기간제·단시간 근로자의 차별적 처우는 노동위원회에 시정신청을 할 수 있습니다(차별이 있은 날부터 6개월 이내). 개별 사안은 먼저 상담으로 확인하십시오.</span></div>
+    <h3>사업장 진단은 이렇게 진행됩니다</h3>
+    <div id="proc"></div>
+  </section>
+
+  <section class="card edu">
+    <h2>4. 사내 10분 교육 자료 <small style="font-weight:400;color:#5c6878">강사 없이 읽어도 됩니다</small></h2>
+    <p class="mini" style="margin-bottom:12px">진행 방법 — 한 사람이 소리 내어 읽고, 각 부분이 끝나면 한 가지만 물어봅니다. 자료를 나눠 주지 않아도 됩니다.</p>
+
+    <h3><span class="clock">30초</span>시작</h3>
+    <p>“오늘 10분은 누가 잘못했는지 가리는 시간이 아닙니다. 같은 일을 하는 사람이 같은 대우를 받고 있는지, 우리가 함께 보는 시간입니다.”</p>
+
+    <h3><span class="clock">2분</span>1. 차별은 무엇인가</h3>
+    <p>차별은 나쁜 말을 들었다는 것만이 아닙니다. 같은 일을 하는데 기준이 다른 것, 기회에서 빠지는 것, 문제를 제기했다는 이유로 불리해지는 것입니다.</p>
+    <p>법은 이렇게 정하고 있습니다. 기간제·단시간 근로자에게 동종·유사 업무를 시키면서 <b>임금, 정기상여금, 성과급, 그 밖의 근로조건과 복리후생</b>에서 합리적인 이유 없이 불리하게 처우하면 차별적 처우입니다(기간제법 제2조·제8조).</p>
+
+    <h3><span class="clock">3분</span>2. 우리 회사에서 자주 생기는 일</h3>
+    <p>네 가지를 읽어 드리겠습니다. 들으시면서 ‘우리 회사는 어떤가’ 한 번만 생각해 보십시오.</p>
+    <ul>
+      <li>같은 라인에서 같은 일을 하는데 정규직은 명절상여금과 식대가 나오고, 기간제는 나오지 않는다.</li>
+      <li>교육·연수 명단에 기간제와 단시간 근로자는 들어가지 않는다.</li>
+      <li>2년이 넘도록 계약을 반복 갱신하면서 무기계약 전환은 검토하지 않는다.</li>
+      <li>평가 기준이 문서로 없어서, 누가 왜 승진했는지 설명할 수 없다.</li>
+    </ul>
+    <p class="cue">여기서 한 번 물어보십시오. “이 가운데 우리 회사에 있는 것이 있습니까?” 답은 받아 두기만 하십시오. 반박하지 않아도 됩니다.</p>
+
+    <h3><span class="clock">2분</span>3. 법이 정한 것</h3>
+    <ul>
+      <li>근로기준법 제6조 — 성별을 이유로, 또는 국적·신앙·사회적 신분을 이유로 근로조건에서 차별하지 못합니다.</li>
+      <li>기간제법 제8조 — 기간제·단시간이라는 이유로 같은 일을 하는 다른 근로자보다 불리하게 처우하지 못합니다.</li>
+      <li>기간제법 제9조 — 차별을 받은 근로자는 노동위원회에 시정을 신청할 수 있고, <b>차별이 아니라는 점은 사용자가 입증해야 합니다.</b></li>
+      <li>직장 내 괴롭힘·성희롱은 사업주가 신고 창구를 두고 조사와 피해자 보호 조치를 해야 합니다.</li>
+    </ul>
+    <p>어렵게 느껴지시면 한 문장만 기억하십시오. <b>같은 일에는 같은 기준, 다르면 설명이 있어야 한다.</b></p>
+
+    <h3><span class="clock">2분</span>4. 우리가 바꿀 한 가지</h3>
+    <p>“오늘 바꿀 것은 하나면 됩니다. 다음 30일 안에 할 수 있는 일로, 한 가지만 적어 주십시오.”</p>
+    <p>보기 — 채용공고에서 성별·나이 문구 빼기 / 상여금 규정의 ‘정규직에 한함’ 지우기 / 평가 기준 문서 만들기 / 신고 창구 담당자와 번호 게시하기 / 다음 교육에 기간제·단시간 근로자 포함하기.</p>
+
+    <h3><span class="clock">1분</span>마무리</h3>
+    <p>“감사합니다. 오늘 정하신 한 가지는 다음 달에 한 번 확인하겠습니다. 더 살펴볼 것이나 도움이 필요하시면 차별없는일터지원단 1588-2089로 연락하시면 됩니다. 진단과 교육도 무료입니다.”</p>
+  </section>
+
+  <section class="card">
+    <h2>5. 초기 상담 질문지 <small style="font-weight:400;color:#5c6878">15문항 · 인쇄해서 사용</small></h2>
+    <p class="mini" style="margin-bottom:12px">전화·방문 상담 전에 이 순서로 확인하십시오. 질문은 그대로 읽어도 됩니다.</p>
+    <div class="grid g2 noprint">
+      <label class="fld"><span>사업장 이름</span><input type="text" id="f1" placeholder="예: ○○제조"></label>
+      <label class="fld"><span>상담일</span><input type="text" id="f2" placeholder="예: 2026-12-03"></label>
+      <label class="fld"><span>상담자</span><input type="text" id="f3" placeholder="이름"></label>
+    </div>
+    <div id="counsel"></div>
+    <div class="row noprint" style="margin-top:14px">
+      <button class="btn primary sm" id="cPrint">질문지 인쇄</button>
+      <button class="btn sm" id="cCopy">메모 포함 복사</button>
+    </div>
+    <p class="mini">이 질문지는 사실관계 정리용이며 법적 판단이나 구제 절차가 아닙니다. 입력한 내용은 저장되지 않습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>6. 차별은 이렇게 나타납니다</h2>
+    <div id="types"></div>
+  </section>
+
+  <section class="card">
+    <h2>7. 근거 법령 <small style="font-weight:400;color:#5c6878">확인된 조항만</small></h2>
+    <table><thead><tr><th style="width:34%">법령·조항</th><th>점검에 쓰는 내용</th></tr></thead><tbody id="lawBody"></tbody></table>
+  </section>
+
+  <section class="card">
+    <h2>8. 자주 묻는 질문</h2>
+    <div id="faq"></div>
+  </section>
+
+  <footer>
+    <p>※ 자가 점검 결과는 법적 판단이 아닙니다. 실제 차별 여부는 비교 대상·업무 내용·합리적 이유를 함께 살펴야 하며, 상담(1588-2089)에서 확인하십시오.</p>
+    <p>※ 제도·연락처는 담당 부서에서 최신 내용으로 확인 후 사용하세요.</p>
+  </footer>
+</div>
+
+<script id="data" type="application/json">{"items":[{"no":"1-1","t":"채용공고에 성별, 나이, 혼인 여부, 키·몸무게·용모처럼 직무와 관계없는 조건을 쓰지 않는다.","h":"공고문이나 채용 사이트에 적힌 문구를 그대로 확인해 보십시오.","s":"채용공고에서 성별·연령·혼인·신체 조건 문구를 삭제하고, 직무 수행에 필요한 자격·경력만 남깁니다."},{"no":"1-2","t":"기간제·단시간·파견 근로자를 뽑을 때도 정규직과 같은 채용 기준과 절차, 같은 안내문을 쓴다.","h":"지원서 양식과 면접 질문지가 같은지 비교해 보십시오.","s":"비정규직 채용에도 정규직과 동일한 지원서·면접 질문지·안내문을 사용합니다."},{"no":"1-3","t":"장애인 지원자가 있으면 서류 작성, 면접 동행, 시설 안내 등 필요한 편의를 안내하고 제공한다.","h":"채용 담당자가 안내 문구를 갖고 있는지 확인하십시오.","s":"장애인 지원자에게 필요한 편의(서류 대체, 면접 동행, 시설 안내)를 채용 공고에 함께 안내합니다."},{"no":"2-1","t":"같은 일을 하는 정규직과 같은 기준으로 기본급을 적용하고, 차이가 있으면 근속·경력·직무 같은 이유를 문서로 설명할 수 있다.","h":"임금표에 고용형태별 차이가 적혀 있는지 확인하십시오.","s":"동종·유사 업무의 기본급 기준을 하나의 임금표로 정리하고, 고용형태에 따른 차이는 근속·경력·직무로 설명되게 합니다."},{"no":"2-2","t":"정기상여금·명절상여금·성과급을 고용형태만을 이유로 빼지 않는다.","h":"지급 규정에 ‘정규직에 한함’ 문구가 있는지 보십시오.","s":"정기상여금·명절상여금·성과급 지급 규정에서 ‘정규직에 한함’ 문구를 삭제하고 대상을 모든 근로자로 합니다."},{"no":"2-3","t":"식대·교통비·가족수당·명절선물처럼 일의 내용과 상관없는 복리후생 금품을 같은 기준으로 지급한다.","h":"금액이 다르면 왜 다른지 설명되는지 확인하십시오.","s":"식대·교통비·가족수당·명절선물은 근로의 내용과 관계없는 복리후생으로 보아 모든 근로자에게 같은 기준으로 지급합니다."},{"no":"2-4","t":"단시간 근로자의 임금·수당을 근로시간에 비례해 계산하고, 정해진 시간을 넘겨 일하면 통상근로자와 같은 기준으로 가산수당을 준다.","h":"급여명세서의 계산식을 확인하십시오.","s":"단시간 근로자의 급여는 근로시간에 비례하여 계산하고, 소정근로시간 초과분에는 통상근로자와 같은 가산수당을 지급합니다."},{"no":"3-1","t":"기간제·단시간 근로자와 근로계약서를 서면으로 작성해 나눠 주고, 기간·근로시간·임금 구성·휴일·휴가·업무를 적는다.","h":"계약서 사본을 근로자가 갖고 있는지 확인하십시오.","s":"기간제·단시간 근로자와 근로계약서를 서면으로 작성해 교부하고, 기간·근로시간·임금 구성·휴일·휴가·업무를 빠짐없이 기재합니다."},{"no":"3-2","t":"기간제 근로자를 2년 넘게 쓰는 경우 무기계약 전환 대상인지 확인하고 관리한다.","h":"계속근로 기간을 사업장에서 집계하는지 확인하십시오.","s":"기간제 근로자의 계속근로기간을 집계하고, 2년을 넘기기 전에 무기계약 전환 여부를 검토합니다."},{"no":"3-3","t":"계약 갱신 여부를 같은 기준, 같은 시점에 알려 주고, 갱신 심사에서 고용형태만으로 불리하게 하지 않는다.","h":"갱신 심사표와 통보 시기가 정해져 있는지 확인하십시오.","s":"계약 갱신 심사 기준과 통보 시기를 문서로 정하고, 모든 근로자에게 같은 시점에 알립니다."},{"no":"3-4","t":"파견근로자를 2년 넘게 쓰지 않으며, 넘길 때는 직접고용 의무를 검토한다. 도급·용역으로 부르지만 실제로 지휘·명령을 받는 사람이 없는지도 살핀다.","h":"파견 계약기간과 업무 지시 관계를 확인하십시오.","s":"파견근로자의 파견기간을 관리하고 2년을 넘기지 않으며, 도급·용역 인력의 실제 지휘·명령 관계를 점검합니다."},{"no":"4-1","t":"평가 기준과 승진 요건을 고용형태와 상관없이 같은 문서로 공개한다.","h":"비정규직도 평가 대상에 들어 있는지 확인하십시오.","s":"평가 기준과 승진 요건을 모든 근로자에게 같은 문서로 공개하고, 비정규직도 같은 평가 대상에 포함합니다."},{"no":"4-2","t":"교육·훈련 기회를 고용형태를 이유로 제한하지 않는다.","h":"교육 명단에 기간제·단시간 근로자가 있는지 보십시오.","s":"교육·훈련 대상자 선정에서 고용형태를 기준으로 빼지 않고, 직무와 성과를 기준으로 정합니다."},{"no":"4-3","t":"성별·나이·혼인·임신 등을 이유로 배치·전보·승진에서 불리하게 하지 않는다.","h":"인사 발령 사유가 기록되는지 확인하십시오.","s":"배치·전보·승진의 사유를 문서로 남기고, 성별·연령·혼인·임신이 사유가 되지 않게 합니다."},{"no":"5-1","t":"연차·경조휴가·병가 등 휴가 제도를 같은 규정으로 적용하고, 비정규직에게도 그대로 안내한다.","h":"취업규칙의 적용 범위 문구를 확인하십시오.","s":"휴가 규정의 적용 범위를 모든 근로자로 정리하고, 비정규직에게도 같은 내용을 안내합니다."},{"no":"5-2","t":"구내식당·휴게실·주차장·기숙사·통근버스 같은 사내 시설 이용에서 비정규직을 빼지 않는다.","h":"시설 이용 규정에 제한 문구가 있는지 보십시오.","s":"구내식당·휴게실·주차장·통근버스 등 사내 시설 이용에서 고용형태에 따른 제한을 두지 않습니다."},{"no":"5-3","t":"건강검진·복지포인트·행사·동호회 참여에서 같은 기준을 적용한다.","h":"복지 항목별 대상자를 확인하십시오.","s":"건강검진·복지포인트·행사 참여의 대상자를 고용형태와 관계없이 같은 기준으로 정합니다."},{"no":"5-4","t":"육아휴직·출산휴가·가족돌봄휴가를 비정규직에게도 안내하고, 사용을 이유로 계약을 끝내거나 불리하게 하지 않는다.","h":"안내문 배포 여부와 사용 사례를 확인하십시오.","s":"육아휴직·출산휴가·가족돌봄휴가를 비정규직에게도 안내하고, 사용을 이유로 계약을 종료하거나 불리하게 하지 않습니다."},{"no":"6-1","t":"직장 내 괴롭힘·성희롱 신고 창구와 처리 절차를 정해 두고 모두에게 알린다.","h":"창구 담당자와 연락처가 게시되어 있는지 확인하십시오.","s":"직장 내 괴롭힘·성희롱 신고 창구와 처리 절차를 정해 사내 게시판에 상시 게시합니다."},{"no":"6-2","t":"차별을 문제 제기하거나 신고한 근로자에게 계약 미갱신·배치 전환·평가 하향 같은 불이익을 주지 않는다.","h":"최근 1년의 신고·문제 제기 사례를 확인하십시오.","s":"차별을 문제 제기하거나 신고한 근로자에게 계약 미갱신·배치 전환·평가 하향 등 불이익을 주지 않는다는 원칙을 취업규칙에 명시합니다."},{"no":"6-3","t":"성희롱 예방교육을 매년 실시하고, 기간제·단시간·파견 근로자도 빠짐없이 참여하게 한다.","h":"교육 이수 명단을 확인하십시오.","s":"성희롱 예방교육을 매년 실시하고, 기간제·단시간·파견 근로자까지 이수 명단에 포함합니다."}],"areas":[{"name":"모집·채용","rep":"당사는 모집·채용에서 직무 수행에 필요하지 않은 성별·연령·혼인·신체 조건을 제시하지 않으며, 고용형태와 관계없이 동일한 기준과 절차를 적용합니다."},{"name":"임금·수당","rep":"당사는 기간제·단시간·파견 근로자에게 동종·유사 업무 수행 시 임금, 정기상여금, 성과급, 그 밖의 복리후생에서 합리적 이유 없는 차별적 처우를 하지 않습니다."},{"name":"근로계약·기간","rep":"당사는 기간제·단시간 근로자와 근로계약을 서면으로 체결·교부하고, 계약기간과 갱신 기준을 같은 기준으로 관리합니다."},{"name":"승진·평가","rep":"당사는 평가, 교육훈련, 배치·전보·승진에서 고용형태와 성별·연령을 이유로 불리한 처우를 하지 않습니다."},{"name":"휴가·복리후생","rep":"당사는 휴가, 사내 시설 이용, 복지제도, 건강검진 등 근로의 내용과 관계없는 복리후생을 모든 근로자에게 같은 기준으로 적용합니다."},{"name":"괴롭힘·불이익","rep":"당사는 직장 내 괴롭힘·성희롱 신고 창구와 처리 절차를 마련하고, 신고·문제 제기한 근로자에게 어떠한 불이익도 주지 않습니다."}],"answers":["그렇다","일부만 그렇다","아니다","해당 없음"],"law":[{"t":"기간제법 제2조3호·제8조","d":"임금, 정기상여금·명절상여금, 성과급, 그 밖의 근로조건·복리후생에서 합리적 이유 없이 불리하게 처우하는 것을 차별적 처우로 봅니다."},{"t":"기간제법 제4조·제17조","d":"기간제 사용은 2년 이내(예외 사유 있음). 2년을 넘기면 무기계약으로 간주될 수 있고, 근로계약서는 서면으로 작성·교부해야 합니다."},{"t":"파견법 제6조의2·제21조","d":"2년 초과 등 일정 사유에 해당하면 사용사업주에게 직접고용 의무가 생깁니다. 파견근로자에 대한 차별적 처우도 금지됩니다(상시 4명 이하 사용사업주는 제외)."},{"t":"남녀고용평등법 제7조·제10조·제11조","d":"모집·채용에서 남녀 차별과 직무 수행에 필요 없는 용모·키·체중·미혼 조건 제시를 금지하고, 교육·배치·승진과 정년·퇴직·해고에서 차별을 금지합니다."},{"t":"장애인차별금지법 제10조·제11조·제12조","d":"모집·채용, 임금·복리후생, 교육·배치·승진에서 장애인 차별을 금지하고, 정당한 편의 제공을 의무로 정합니다. 채용 전 장애 여부를 알기 위한 의학적 검사도 금지됩니다."},{"t":"근로기준법 제76조의2·제76조의3","d":"직장 내 괴롭힘을 금지하고, 신고 접수·조사·피해자 보호·행위자 조치 의무를 사업주에게 부과합니다."}],"proc":[{"t":"진단 사업장 추천","d":"지방고용노동관서가 비정규직을 많이 고용한 사업장을 추천합니다."},{"t":"참여 안내·공문 발송","d":"센터가 사업장에 참여 안내와 공문을 보냅니다."},{"t":"공문 도착 확인·진단 안내","d":"사업장이 공문을 확인하고 진단 일정을 정합니다."},{"t":"방문 진단","d":"담당자가 사업장을 방문해 고용형태별 처우와 규정을 확인합니다."},{"t":"개선지원(진단 결과 보고서)","d":"진단 결과를 정리한 보고서를 만들고 개선 방향을 함께 정합니다."},{"t":"개선 이행 지원·점검","d":"규정·관행을 실제로 고칠 수 있도록 지원하고 이행을 점검합니다."},{"t":"사후관리","d":"필요하면 근로감독과 연계해 사후관리를 합니다."}],"types":[{"t":"고용형태에 따른 차별(비정규직)","d":"기간제·단시간·파견이라는 이유로 임금, 정기상여금, 성과급, 복리후생, 교육·승진 기회에서 합리적 이유 없이 불리하게 처우하는 경우입니다. 우리나라 고용차별 상담에서 가장 큰 비중을 차지하는 유형입니다.","ex":"같은 라인에서 같은 일을 하는데 정규직은 명절상여금과 식대가 나오고 기간제는 나오지 않는 경우. 사업장이 ‘예산이 없다’고만 답하고 문서로 설명하지 못한다면 점검이 필요합니다."},{"t":"성별에 따른 차별","d":"모집·채용에서 직무와 관계없는 용모·키·체중·혼인 조건을 제시하거나, 임금·교육·배치·승진·정년에서 성별을 이유로 불리하게 하는 경우입니다. 동일 가치의 노동에 같은 임금을 주어야 합니다.","ex":"채용공고에 ‘미혼 여성’ 조건을 넣는 경우, 같은 직무인데 남녀 기본급이 다른 경우, 육아휴직을 쓴 뒤 승진에서 제외하는 경우."},{"t":"연령에 따른 차별","d":"합리적 이유 없이 나이를 기준으로 모집·채용에서 배제하거나, 교육·배치에서 불리하게 하는 경우입니다. 중장년 재취업에서 가장 자주 마주치는 유형입니다.","ex":"‘40세 이하’만 뽑는다고 공고하는 경우, 나이가 많다는 이유로 면접 기회를 주지 않는 경우, 정년을 이유로 계약을 일방적으로 끝내는 경우."},{"t":"장애에 따른 차별","d":"장애를 이유로 채용·임금·복리후생·교육·배치·승진에서 불리하게 하거나, 필요한 편의(시설·장비, 근무시간 조정, 보조기기 등)를 제공하지 않는 경우입니다. 채용 전에 장애 여부를 알기 위한 의학적 검사를 요구하는 것도 금지됩니다.","ex":"장애가 있다는 이유로 면접에서 탈락시키는 경우, 출입구에 경사로를 만들지 않아 일할 수 없게 하는 경우, 채용 전에 건강검진을 사실상 강요하는 경우."},{"t":"괴롭힘·불이익(보복)","d":"직장 내 괴롭힘·성희롱 자체도 문제이지만, 차별을 문제 제기하거나 신고했다는 이유로 계약을 갱신하지 않거나, 다른 곳으로 보내거나, 평가를 낮추는 것은 별도의 불이익입니다.","ex":"차별을 신고한 뒤 다음 계약에서 제외된 경우, 신고 이후 갑자기 다른 지점으로 발령 난 경우, 신고자를 ‘문제 있는 사람’으로 평가하는 경우."}],"counsel":[{"q":"사업장 이름과 하시는 일(업종)을 알려 주십시오. 근로자는 모두 몇 명쯤 됩니까?","why":"상시 5인 이상 여부가 법 적용의 출발점입니다(기간제법 제3조)."},{"q":"기간제, 단시간, 파견 근로자는 각각 몇 분이나 됩니까?","why":"차별 논의는 비교 대상이 있는지에서 시작합니다. 비정규직이 없으면 해당 영역은 확인이 어렵습니다."},{"q":"상담은 사업주·인사담당자 쪽에서 받으시는지, 근로자 본인 일인지 알려 주십시오.","why":"다루는 내용과 안내 방식이 달라집니다(개선지원 / 권리구제 안내)."},{"q":"지금 궁금한 것이 ‘제도가 있는지’인지, ‘실제로 차이가 있는지’인지 말씀해 주십시오.","why":"진단·교육·상담 중 어디로 연결할지 정합니다."},{"q":"오늘 이 상담이 법적 판단이나 구제 절차가 아니라는 점은 안내드렸습니다. 진행해도 괜찮으시겠습니까?","why":"상담과 법적 판단을 구분해 기대를 맞춥니다."},{"q":"어떤 처우가 불리하다고 느끼셨는지 구체적으로 말씀해 주십시오(임금, 상여금, 성과급, 수당, 복리후생, 교육, 승진, 휴가 중).","why":"차별금지 영역에 해당하는지 확인합니다(기간제법 제2조3호)."},{"q":"비교할 수 있는 사람이 있습니까? 같은 일을 하는 무기계약자, 통상근로자, 또는 파견 사업장의 근로자입니다.","why":"비교 대상이 없으면 차별 여부를 판단하기 어렵습니다."},{"q":"그분과 실제로 하는 일이 어떻게 같거나 비슷합니까? 업무 내용, 책임·권한, 근무 시간·장소를 알려 주십시오.","why":"동종·유사 업무인지가 핵심 쟁점입니다."},{"q":"그 차이는 언제부터 있었습니까? 지금도 계속되고 있습니까?","why":"시정신청은 차별이 있은 날(계속되는 차별은 종료일)부터 6개월 이내입니다(기간제법 제9조)."},{"q":"차이가 나는 이유를 사업장에서 설명한 적이 있습니까? 근속·경력·자격·업무 범위 같은 설명이 있었는지 알려 주십시오.","why":"합리적 이유가 있는지 확인하는 부분입니다."},{"q":"임금명세서, 근로계약서, 취업규칙, 급여 규정, 공고문 같은 자료를 갖고 계십니까?","why":"사실 확인에 필요한 자료를 미리 정리합니다."},{"q":"임금·상여금·복리후생 규정에 고용형태에 따른 제한 문구가 있습니까? 있으면 어느 항목입니까?","why":"개선지원에서 가장 먼저 손대는 부분입니다."},{"q":"계약 갱신 기준과 시기를 문서로 정해 두고 있습니까? 갱신 때 고용형태를 사유로 불리하게 한 사례가 있습니까?","why":"갱신 절차의 일관성을 확인합니다."},{"q":"직장 내 괴롭힘·성희롱 신고 창구가 있습니까? 담당자와 연락처를 근로자가 알고 있습니까?","why":"신고 창구는 개선지원의 기본 항목입니다."},{"q":"앞으로 어떤 도움이 필요하십니까? (규정 정비 / 교육 / 방문 진단 안내 / 상담) 그리고 이 페이지의 자가 점검 결과를 갖고 계시면 함께 봐도 되겠습니까?","why":"다음 단계를 정하고, 자가 점검 결과와 상담을 연결합니다."}],"faq":[{"q":"상담과 교육에 비용이 드나요?","a":"차별없는일터지원단의 상담·교육은 무료로 운영됩니다. 다만 진단·개선지원은 지방고용노동관서의 추천과 공문을 거쳐 진행되므로, 절차는 센터에 확인하십시오."},{"q":"근로자가 5명이 안 되는데도 해당되나요?","a":"기간제법과 남녀고용평등법의 주요 조항은 상시 5인 이상 사업장을 대상으로 합니다. 파견법은 상시 4명 이하 사용사업주를 제외합니다. 정확한 적용은 센터 상담에서 확인하십시오."},{"q":"신고하면 회사에서 불이익을 받지 않을까요?","a":"차별을 문제 제기하거나 신고한 근로자에게 불이익을 주는 것은 금지됩니다. 상담은 신고와 다르게 진행할 수 있으니, 먼저 상담으로 사실을 정리하십시오."},{"q":"상담을 받으면 회사에 바로 알려지나요?","a":"상담은 사실을 정리하고 방법을 안내하는 과정입니다. 진단·개선지원은 사업장과 함께 진행되지만, 근로자 개인의 상담 내용은 담당자와 확인하십시오."},{"q":"이 점검 결과가 법적 판단인가요?","a":"아닙니다. 이 페이지의 자가 점검은 사업장이 스스로 살펴보는 교육용 도구입니다. 실제 차별 여부는 비교 대상, 업무의 내용, 합리적 이유를 함께 살펴 판단합니다."},{"q":"입력한 내용이 저장되나요?","a":"저장되지 않습니다. 서버로 보내지 않고, 새로고침하면 사라집니다. 필요한 결과는 복사하거나 인쇄해 두십시오."},{"q":"외국인 근로자도 상담할 수 있나요?","a":"상담은 1588-2089로 신청합니다. 통역이 필요하면 상담할 때 미리 말씀하십시오. 지원 가능 여부와 방법은 센터에서 안내합니다."},{"q":"관련 법령이 더 있나요?","a":"연령차별금지법, 근로기준법의 균등처우 조항 등이 함께 적용됩니다. 이 페이지에는 확인된 조항만 실었고, 정확한 적용은 센터 상담에서 확인하십시오."}],"status":{"good":{"label":"양호","msg":"지금 수준을 유지하십시오."},"mid":{"label":"주의","msg":"한두 가지만 정비하면 됩니다."},"bad":{"label":"취약","msg":"우선해서 손봐야 할 영역입니다."},"hold":{"label":"판단 보류","msg":"해당 없음으로 답한 영역입니다."}}}</script>
+<script>
+var D = JSON.parse(document.getElementById('data').textContent);
+function el(i){ return document.getElementById(i); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+var AREA_IDX = [[0,3],[3,7],[7,11],[11,14],[14,18],[18,21]];
+var ans = new Array(D.items.length).fill(-1);
+var ANS = D.answers;   /* 0 그렇다, 1 일부만, 2 아니다, 3 해당 없음 */
+
+/* 문항 그리기 */
+var box = el('items');
+D.areas.forEach(function(a, ai){
+  var range = AREA_IDX[ai];
+  var h = document.createElement('div');
+  h.className='q';
+  h.innerHTML = '<p style="color:var(--accent)">'+esc(a.name)+'</p>';
+  box.appendChild(h);
+  for(var i=range[0]; i<range[1]; i++){
+    var it = D.items[i], idx = i;
+    var d = document.createElement('div'); d.className='aitem';
+    var s = '<p><span class="no">'+esc(it.no)+'</span>'+esc(it.t)+'</p>';
+    if(it.h) s += '<p class="hint">'+esc(it.h)+'</p>';
+    s += '<div class="opts">';
+    ANS.forEach(function(label, ai2){
+      s += '<label><input type="radio" name="a'+idx+'" value="'+ai2+'"><span>'+esc(label)+'</span></label>';
+    });
+    s += '</div>';
+    d.innerHTML = s;
+    box.appendChild(d);
+    d.addEventListener('change', function(e){
+      ans[idx] = +e.target.value;
+      progress();
+    });
+  }
+});
+function progress(){
+  var n = ans.filter(function(x){ return x>=0; }).length;
+  el('pBar').style.width = Math.round(n/D.items.length*100)+'%';
+  el('pCount').textContent = n+' / '+D.items.length+' 응답';
+}
+
+/* 점수 */
+function calc(){
+  var areas = D.areas.map(function(a, ai){
+    var r = AREA_IDX[ai], got=0, max=0, need=[], hold=0;
+    for(var i=r[0]; i<r[1]; i++){
+      if(ans[i]<0 || ans[i]===3){ if(ans[i]===3) hold++; continue; }
+      max += 2;
+      got += (ans[i]===0 ? 2 : ans[i]===1 ? 1 : 0);
+      if(ans[i]!==0) need.push(i);
+    }
+    return {name:a.name, rep:a.rep, got:got, max:max, need:need, hold:hold};
+  });
+  return areas;
+}
+function status(a){
+  if(a.max===0) return 'hold';
+  var pct = a.got/a.max;
+  if(pct >= 0.85) return 'good';
+  if(pct >= 0.5) return 'mid';
+  return 'bad';
+}
+var ST = {good:'양호', mid:'주의', bad:'취약', hold:'판단 보류'};
+
+el('runBtn').addEventListener('click', function(){
+  var areas = calc();
+  if(areas.every(function(a){ return a.max===0; })){
+    alert('답한 문항이 없습니다. 문항에 답한 뒤 결과를 보십시오.'); return;
+  }
+  var bad = areas.filter(function(a){ return status(a)==='bad'; });
+  var mid = areas.filter(function(a){ return status(a)==='mid'; });
+  var h = '<p class="head">점검 결과</p>';
+  if(bad.length){
+    h += '<p class="lead">'+bad.map(function(a){return esc(a.name);}).join('·')+' 영역에서 점검이 필요합니다. 취약 영역 '+bad.length+'곳을 먼저 보십시오.</p>';
+  } else if(mid.length){
+    h += '<p class="lead">큰 위험은 없지만 '+esc(mid[0].name)+' 영역을 한 번 더 보십시오.</p>';
+  } else {
+    h += '<p class="lead">응답한 영역은 모두 양호합니다. 1년에 한 번 다시 점검하십시오.</p>';
+  }
+  h += '<h3>영역별 결과</h3>';
+  areas.forEach(function(a){
+    var st = status(a);
+    var pct = a.max ? Math.round(a.got/a.max*100) : 0;
+    h += '<div class="area"><b>'+esc(a.name)+'</b><div class="bar"><i style="width:'+pct+'%"></i></div><em>'+ST[st]+'</em></div>';
+  });
+  var needIdx = [];
+  areas.forEach(function(a){ if(status(a)!=='good' && status(a)!=='hold') needIdx = needIdx.concat(a.need); });
+  if(needIdx.length){
+    h += '<h3>먼저 손볼 문항과 개선 문구</h3>';
+    needIdx.forEach(function(i){
+      h += '<p><b>'+esc(D.items[i].no)+'</b> '+esc(D.items[i].t)+'</p>';
+      if(D.items[i].s) h += '<p class="mini" style="margin-bottom:14px">→ '+esc(D.items[i].s)+'</p>';
+    });
+  } else {
+    h += '<p>취약하거나 주의가 필요한 문항이 없습니다. 지금 수준을 유지하십시오.</p>';
+  }
+  h += '<h3>다음 단계</h3><ul>'
+    + '<li>이 결과를 인쇄해 내부 보고 자료로 쓰십시오.</li>'
+    + '<li>개선 문구를 사내 규정·공지에 반영하십시오.</li>'
+    + '<li>정비가 어려운 부분은 차별없는일터지원단 1588-2089로 상담하십시오.</li></ul>';
+  h += '<p class="mini">이 결과는 법적 판단이 아닙니다. 실제 차별 여부는 비교 대상·업무 내용·합리적 이유를 함께 살펴야 합니다.</p>';
+  el('resBody').innerHTML = h;
+  el('res').hidden = false;
+  el('res').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+el('resetBtn').addEventListener('click', function(){
+  ans = new Array(D.items.length).fill(-1);
+  el('items').querySelectorAll('input').forEach(function(x){ x.checked=false; });
+  progress(); el('res').hidden=true; window.scrollTo({top:0,behavior:'smooth'});
+});
+el('copyBtn').addEventListener('click', function(){
+  var t = el('resBody').innerText;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){alert('복사했습니다.');}, fb);
+  } else fb();
+  function fb(){ el('copyPanel').hidden=false; el('copyArea').value=t; el('copyArea').select(); }
+});
+el('printBtn').addEventListener('click', function(){ window.print(); });
+el('callBtn').addEventListener('click', function(){ location.href='tel:15882089'; });
+
+/* 개선 문구 */
+var S = el('sents');
+D.areas.forEach(function(a, ai){
+  var d = document.createElement('details');
+  var r = AREA_IDX[ai], list='';
+  for(var i=r[0]; i<r[1]; i++){
+    list += '<p style="margin-bottom:12px"><b>'+esc(D.items[i].no)+'</b> '+esc(D.items[i].s||'')+'</p>';
+  }
+  d.innerHTML = '<summary>'+esc(a.name)+'</summary><div class="body">'
+    + '<p><b>영역 대표 문구</b><br>'+esc(a.rep)+'</p><h3>문항별 문구</h3>'+list+'</div>';
+  S.appendChild(d);
+});
+
+/* 절차 */
+var P = el('proc');
+D.proc.forEach(function(s,i){
+  var d=document.createElement('div'); d.className='step';
+  d.innerHTML='<div class="n">'+(i+1)+'</div><div class="t"><b>'+esc(s.t)+'</b><span>'+esc(s.d)+'</span></div>';
+  P.appendChild(d);
+});
+
+/* 상담 질문지 */
+var C = el('counsel');
+D.counsel.forEach(function(c,i){
+  var d=document.createElement('div'); d.className='citem';
+  d.innerHTML='<p>'+(i+1)+'. '+esc(c.q)+'</p><p class="why">왜 묻는지 — '+esc(c.why)+'</p>'
+    + '<textarea data-i="'+i+'" placeholder="답·메모"></textarea>';
+  C.appendChild(d);
+});
+el('cPrint').addEventListener('click', function(){ window.print(); });
+el('cCopy').addEventListener('click', function(){
+  var head = '초기 상담 질문지 (차별개선센터)\n사업장: '+(el('f1').value||'')+'  상담일: '+(el('f2').value||'')+'  상담자: '+(el('f3').value||'')+'\n\n';
+  var body = '';
+  D.counsel.forEach(function(c,i){
+    var ta = C.querySelector('textarea[data-i="'+i+'"]');
+    body += (i+1)+'. '+c.q+'\n   답: '+((ta && ta.value) ? ta.value : '')+'\n';
+  });
+  var t = head+body;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){alert('복사했습니다.');}, fb);
+  } else fb();
+  function fb(){ alert('복사가 되지 않았습니다. 질문지 인쇄를 이용하십시오.'); }
+});
+
+/* 유형 */
+var T = el('types');
+D.types.forEach(function(t){
+  var d=document.createElement('details');
+  d.innerHTML='<summary>'+esc(t.t)+'</summary><div class="body"><p>'+esc(t.d)+'</p><p class="mini">사례 — '+esc(t.ex)+'</p></div>';
+  T.appendChild(d);
+});
+
+/* 법령 */
+var L = el('lawBody');
+D.law.forEach(function(r){
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td>'+esc(r.t)+'</td><td>'+esc(r.d)+'</td>';
+  L.appendChild(tr);
+});
+
+/* FAQ */
+var F = el('faq');
+D.faq.slice(0,6).forEach(function(f){
+  var d=document.createElement('details');
+  d.innerHTML='<summary>'+esc(f.q)+'</summary><div class="body">'+esc(f.a)+'</div>';
+  F.appendChild(d);
+});
+</script>
+</body>
+</html>

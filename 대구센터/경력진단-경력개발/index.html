@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대구센터 · 경력진단·경력개발지원 안내</title>
+<style>:root{
+  --accent:#1b3f7a;
+  --ink:#15202e;
+  --muted:#5c6878;
+  --line:#dde3ec;
+  --soft:#f5f7fb;
+  --warn:#8a4b00;
+  --warnbg:#fdf4e6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:#fff;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+  font-size:17px;line-height:1.75;word-break:keep-all;
+}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px 72px}
+a{color:var(--accent)}
+.top{padding:26px 0 14px;border-bottom:4px solid var(--accent);margin-bottom:20px}
+.eyebrow{margin:0 0 6px;font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+h1{margin:0 0 10px;font-size:1.6rem;line-height:1.35;letter-spacing:-.02em}
+.top p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.65}
+.back{display:inline-block;margin:0 0 14px;font-size:.92rem;font-weight:700;text-decoration:none;color:var(--accent)}
+h2{margin:0 0 12px;font-size:1.16rem;line-height:1.45}
+h3{margin:20px 0 8px;font-size:1rem;line-height:1.5}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:1.3em}
+li{margin:0 0 8px}
+small{font-size:.84rem}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px 18px;margin:0 0 16px}
+.card.tight{padding:16px 16px 6px}
+.note{background:var(--soft);border-radius:10px;padding:13px 15px;margin:0 0 14px;font-size:.94rem;color:#33404f;line-height:1.7}
+.note.warn{background:var(--warnbg);color:var(--warn)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:50px;padding:12px 18px;border-radius:12px;border:1.5px solid var(--line);
+  background:#fff;color:var(--ink);font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;
+}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{min-height:44px;padding:9px 14px;font-size:.92rem;border-radius:10px}
+.btn:active{opacity:.85}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+label.fld{display:block;margin:0 0 12px}
+label.fld span{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin:0 0 5px}
+input[type=text],select,textarea{
+  width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:1rem;color:var(--ink);background:#fff;
+}
+textarea{min-height:96px;line-height:1.6}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr}
+@media(min-width:560px){.g3{grid-template-columns:1fr 1fr 1fr}}
+.pick{
+  display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;
+  min-height:60px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;
+  background:#fff;color:var(--ink);font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;line-height:1.4;
+}
+.pick small{font-weight:400;color:var(--muted);font-size:.82rem;line-height:1.4}
+.pick[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.pick .nat{font-size:1.02rem}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700;margin:0 4px 4px 0}
+.sit{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(min-width:560px){.sit{grid-template-columns:1fr 1fr 1fr}}
+.sit button{min-height:88px}
+.kv{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.97rem}
+.kv:first-child{border-top:0}
+.kv b{flex:0 0 5.6em;font-weight:700;color:#25303f}
+.kv span{flex:1 1 auto}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+.chk:first-of-type{border-top:0}
+.chk input{width:24px;height:24px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--accent)}
+.chk span{font-size:.98rem;line-height:1.6}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q>p{margin:0 0 8px;font-weight:700;font-size:1rem;line-height:1.55}
+.q .hint{margin:0 0 8px;font-size:.86rem;color:var(--muted);font-weight:400}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.scale label{display:flex;flex-direction:column;align-items:center;gap:3px;border:1.5px solid var(--line);border-radius:9px;padding:7px 2px;font-size:.74rem;color:var(--muted);cursor:pointer;text-align:center;line-height:1.3}
+.scale input{width:19px;height:19px;accent-color:var(--accent)}
+.scale label:has(input:checked){border-color:var(--accent);background:var(--soft);color:var(--ink);font-weight:700}
+.opts{display:grid;gap:6px}
+.opts label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;font-size:.95rem;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto}
+.opts label:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 0 8px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.notice{border:1.5px solid var(--accent);border-radius:14px;padding:20px 18px;margin:0 0 16px}
+.notice .lead{font-size:1.12rem;font-weight:700;line-height:1.55;margin:0 0 12px}
+.notice .head{font-size:.9rem;font-weight:700;color:var(--accent);margin:0 0 6px}
+.notice ol{padding-left:1.25em}
+.notice li{font-size:1.02rem;margin-bottom:9px;line-height:1.7}
+.contact{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:12px 13px;font-weight:700;font-size:.97rem;line-height:1.65;margin:0 0 12px}
+.mini{font-size:.82rem;color:var(--muted);line-height:1.6;margin:0}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:0 0 12px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;line-height:1.6}
+th{background:var(--soft);font-size:.86rem}
+details{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:0 0 10px}
+details summary{cursor:pointer;font-weight:700;padding:13px 0;font-size:.97rem;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";float:right;color:var(--accent);font-weight:700}
+details[open] summary::after{content:"−"}
+details .body{padding:0 0 12px;font-size:.95rem}
+.step{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.step .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.step .t{flex:1 1 auto;font-size:.97rem}
+.step .t b{display:block;margin:0 0 2px}
+.step .t span{color:#3d4a5c;font-size:.92rem}
+.score{font-size:2rem;font-weight:800;color:var(--accent);line-height:1.2}
+.area{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.94rem}
+.area:first-of-type{border-top:0}
+.area b{flex:0 0 6.6em}
+.area .bar{flex:1 1 auto;margin:0}
+.area em{flex:0 0 auto;font-style:normal;font-weight:700;font-size:.84rem;color:var(--accent)}
+footer{margin:32px 0 0;padding-top:16px;border-top:1px solid var(--line);color:#697585;font-size:.82rem;line-height:1.75}
+footer p{margin:0 0 6px}
+.credit{font-size:.86rem;color:#3d4a5c;line-height:1.75}
+.tiles{display:grid;gap:14px}
+@media(min-width:620px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{display:block;border:1px solid var(--line);border-radius:15px;padding:20px 18px;text-decoration:none;color:inherit}
+.tile:hover{border-color:var(--accent)}
+.tile h2{font-size:1.1rem;margin:0 0 6px;color:var(--accent)}
+.tile p{margin:0 0 10px;font-size:.94rem;color:#3d4a5c;line-height:1.7}
+.tile .go{font-size:.9rem;font-weight:700;color:var(--accent)}
+@media print{
+  body{font-size:11.5pt;line-height:1.6}
+  .wrap{max-width:none;padding:0}
+  .noprint{display:none!important}
+  .card,.notice,details{border:1px solid #999;break-inside:avoid;padding:10px 12px;margin:0 0 10px}
+  .top{border-bottom:2px solid #333;padding:0 0 8px;margin:0 0 10px}
+  a{color:#000;text-decoration:none}
+  .note,.contact,.tag,th{background:#fff!important}
+  .note,.contact{border:1px solid #999}
+  .step .n{background:#fff;color:#000;border:1px solid #333}
+  .sit,.grid,.scale{display:none}
+  footer{border-top:1px solid #999}
+  h1{font-size:15pt}
+  h2{font-size:12.5pt}
+  .notice .lead{font-size:12pt}
+}
+</style>
+<style>:root{--accent:#24386e}.lib h3{margin-top:18px}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back noprint" href="../../">← 전체 목록</a>
+    <p class="eyebrow">대구센터 · 경력개발센터(시범운영)</p>
+    <h1>경력진단·경력개발지원 안내</h1>
+    <p>이 페이지는 대구센터가 바로 쓰실 수 있도록 만든 실습 결과물입니다.</p>
+  </header>
+
+  <p class="note noprint">구직자가 상담 전에 스스로 해 보는 10문항 진단입니다. 결과는 인쇄해 상담 자리에 그대로 가져오시면 됩니다. 아래에는 이력서·자기소개서·면접·경력기술서 자료도 함께 두었습니다.</p>
+
+  <section class="card">
+    <h2>1. 셀프 경력진단 <small style="font-weight:400;color:#5c6878">10문항 · 약 3분</small></h2>
+    <p class="mini" style="margin-bottom:12px">지금 상태와 가장 가까운 칸을 누르십시오. 정답은 없습니다. 점수는 상담에서 무엇부터 이야기할지 정하는 데만 씁니다.</p>
+    <div id="qs"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn primary" id="runBtn">결과 보기</button>
+      <button class="btn" id="resetBtn">처음부터</button>
+    </div>
+    <p class="mini" style="margin-top:10px">이 진단은 정식 심리검사가 아닙니다. 상담 전에 상황을 정리하는 교육용 도구이고, 입력한 내용은 저장되지 않습니다.</p>
+  </section>
+
+  <section id="res" hidden>
+    <div class="notice" id="resBody"></div>
+    <div class="row noprint">
+      <button class="btn primary sm" id="copyBtn">결과 복사</button>
+      <button class="btn sm" id="printBtn">인쇄·PDF</button>
+    </div>
+    <div id="copyPanel" class="noprint" hidden>
+      <textarea id="copyArea" readonly></textarea>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. 경력개발지원은 이렇게 이어집니다</h2>
+    <div class="step"><div class="n">1</div><div class="t"><b>기초·심층 상담</b><span>해 온 일과 지금 상황을 확인하고 경력의 특성을 파악합니다.</span></div></div>
+    <div class="step"><div class="n">2</div><div class="t"><b>서비스 유형 정하기</b><span>개인 목표에 따라 필요한 지원을 고릅니다.</span></div></div>
+    <div class="step"><div class="n">3</div><div class="t"><b>경력설계</b><span>생애경력설계 프로그램과 1:1 상담으로 목표와 준비 순서를 정합니다.</span></div></div>
+    <div class="step"><div class="n">4</div><div class="t"><b>연계와 사후관리</b><span>일자리, 직무교육·훈련으로 연결하고 이후에도 도움을 이어 갑니다.</span></div></div>
+    <p class="mini" style="margin-top:10px">경력진단은 지금까지의 경력을 돌아보는 일, 경력설계는 어디로 갈지 정하는 일, 역량 개발은 무엇을 준비할지 정하는 일입니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>3. 프로그램</h2>
+    <div id="progs"></div>
+    <p class="mini" style="margin-top:10px">대상은 40세 이상 구직자·재직자(퇴직예정자)입니다. 과정별 일정과 인원은 센터에 확인하십시오.</p>
+  </section>
+
+  <section class="card lib">
+    <h2>4. 상담 전에 혼자 준비하는 자료</h2>
+    <p class="mini" style="margin-bottom:12px">그대로 복사해 쓰시고, 빈칸만 본인 내용으로 채우십시오.</p>
+    <details>
+      <summary>이력서를 쓰는 여섯 가지 원칙</summary>
+      <div class="body" id="libResume"></div>
+    </details>
+    <details>
+      <summary>자기소개서 첫 문단 예시 3개</summary>
+      <div class="body" id="libEx"></div>
+    </details>
+    <details>
+      <summary>면접에서 자주 나오는 질문과 답변 골격</summary>
+      <div class="body" id="libInterview"></div>
+    </details>
+    <details>
+      <summary>경력기술서 작성 네 단계</summary>
+      <div class="body" id="libSheet"></div>
+    </details>
+    <details>
+      <summary>준비해 가면 좋은 것</summary>
+      <div class="body" id="libReady"></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>5. 센터 안내와 연락처</h2>
+    <p>대구센터 경력개발센터는 시범운영 중입니다. 노사발전재단이 직영하는 중장년내일센터 가운데 일부를 경력개발센터로 시범 운영하고 있으며, 앞으로 늘릴 계획이라고 밝혔습니다.</p>
+    <div class="kv"><b>전화</b><span>※ 센터 대표번호를 여기에 넣으세요</span></div>
+    <div class="kv"><b>주소</b><span>※ 센터 주소를 여기에 넣으세요</span></div>
+    <div class="kv"><b>운영시간</b><span>※ 운영시간을 여기에 넣으세요</span></div>
+    <div class="kv"><b>담당자</b><span>※ 담당자 이름·직통번호를 여기에 넣으세요</span></div>
+    <p class="mini" style="margin-top:10px">확인되지 않은 연락처는 이 페이지에 넣지 않았습니다. 위 네 줄을 채워 넣으시면 됩니다.</p>
+    <p class="mini" id="srcNote"></p>
+  </section>
+
+  <section class="card">
+    <h2>6. 자주 묻는 질문</h2>
+    <div id="faq"></div>
+  </section>
+
+  <footer>
+    <p>※ 이 페이지의 진단 결과는 상담 전에 상황을 스스로 정리해 보는 교육용 예시이며, 취업이나 지원을 보장하지 않습니다.</p>
+    <p>※ 제도·연락처는 담당 부서에서 최신 내용으로 확인 후 사용하세요.</p>
+  </footer>
+</div>
+
+<script id="data" type="application/json">{"lib":{"lib.kicker":"2단계 · 혼자 준비하는 자료","lib.title":"상담 전에 미리 준비할 수 있는 자료","lib.lead":"이력서·자기소개서 문장 예시, 면접 질문과 답변 골격, 경력기술서 작성 순서를 모았습니다. 그대로 복사해 쓰시고, 빈칸만 본인 내용으로 채우십시오.","lib.tabs":["이력서·자기소개서","면접 질문","경력기술서","준비 서류·순서"],"lib.resume.title":"이력서를 쓰는 여섯 가지 원칙","lib.resume.lead":"중장년 재취업에서는 '무엇을 빼는가'가 '무엇을 넣는가'만큼 중요합니다. 아래 순서대로 손보면 한 장으로 정리됩니다.","lib.resume.items":["한 장으로 만드십시오. 최근 10~15년을 중심으로 쓰고, 그 이전 경력은 한 줄로 줄입니다.","성과는 숫자로 씁니다. '매출 20% 증가', '불량률 3%에서 1%로', '직원 12명 관리', '야간조 3년 무사고'처럼 씁니다.","지원하는 직무와 닿지 않는 경력은 뒤로 보내거나 줄입니다. 읽는 사람은 첫 장 위쪽만 봅니다.","기간이 비는 곳은 짧게라도 설명합니다. 배움, 돌봄, 건강 회복, 다른 일도 괜찮습니다.","사진, 주민등록번호, 가족관계, 키·몸무게는 쓰지 않습니다. 필요한 정보만 씁니다.","회사 이름·직무명은 채용공고와 같은 말로 맞춥니다. 다른 말로 쓰면 읽히지 않습니다."],"lib.resume.exTitle":"자기소개서 첫 문단 예시","lib.resume.examples":[{"t":"“저는 18년 동안 식품 제조 현장에서 생산 관리를 했습니다. 라인 3개를 맡아 인원 배치와 품질 점검을 했고, 2021년에는 불량률을 3%에서 1%로 낮춘 작업 표준을 만들었습니다.”","n":"경력의 핵심을 숫자 하나로 보여 주는 문단입니다. 지원 직무와 닿는 경험을 맨 앞에 둡니다."},{"t":"“관리 업무를 하면서 가장 자주 한 일은 사람과 일정을 맞추는 것이었습니다. 현장직 12명의 근무표를 짜고, 거래처 납기와 생산 일정이 어긋나지 않게 조정했습니다. 이 경험은 시설·안전 관리에서도 그대로 쓸 수 있다고 생각합니다.”","n":"다른 업종으로 옮길 때 쓰는 문단입니다. 지금 하는 일의 '기능'을 옮겨 갈 직무의 말로 바꿔 씁니다."},{"t":"“3년 전 건강 문제로 한동안 일을 쉬었습니다. 그동안 전기기능사 자격을 취득했고, 지금은 정상적으로 일할 수 있습니다. 쉰 기간보다 그 기간에 준비한 것을 보여 드리고 싶습니다.”","n":"경력이 비는 구간을 설명하는 문단입니다. 변명이 아니라 준비한 사실로 채웁니다."}],"lib.interview.title":"면접에서 자주 나오는 질문과 답변 골격","lib.interview.lead":"답을 외우지 말고 골격만 익히십시오. 상황 → 한 일 → 결과 순서로 말하면 40~60대 경력은 짧은 답보다 훨씬 설득력이 있습니다.","lib.interview.items":[{"q":"간단히 자기소개를 해 주십시오.","a":"“저는 ○○에서 18년간 생산 관리를 했습니다. 라인 3개와 12명을 맡았고, 불량률을 3%에서 1%로 낮췄습니다. 지금은 그 경험을 시설·안전 관리 쪽에 쓰고 싶어 지원했습니다.” — 30초 안에 끝내고, 마지막 문장을 지원 동기로 맺습니다."},{"q":"왜 이 직무로 오셨습니까?","a":"“제가 해 온 일 중 ○○은 이 직무와 같습니다. 다만 △△은 배워야 합니다. 그래서 ○○ 교육을 들었고, 입사하면 △△부터 익히겠습니다.” — 모르는 것을 인정하고 배울 순서를 말합니다."},{"q":"나이가 많은데 괜찮으시겠습니까?","a":"“체력이 아니라 경험으로 답하겠습니다. 같은 문제를 세 번 겪어 본 사람으로서 미리 막는 일을 합니다. 지난달에도 ○○을 미리 점검해 사고를 막았습니다.” — 나이는 경력의 근거로만 언급합니다."},{"q":"가장 어려웠던 일과 해결 방법은?","a":"상황 → 한 일 → 결과 순서로. “라인이 자주 멈췄습니다. 원인을 3일간 기록해 보니 ○○이었습니다. 점검표를 바꿔 멈춤이 절반으로 줄었습니다.”"},{"q":"우리 회사에 대해 아는 것이 있습니까?","a":"지원 전에 확인한 사실 두 가지만 말합니다. 제품, 최근 소식, 채용공고에 적힌 업무. 모르면 “확인한 것은 ○○입니다. 더 알고 싶습니다”라고 말합니다."},{"q":"마지막으로 하실 말씀은?","a":"“입사하면 첫 한 달은 배우는 데 쓰겠습니다. 그 뒤에 제가 바로 맡을 수 있는 일은 ○○입니다.” — 짧게, 할 수 있는 일로 끝냅니다."}],"lib.sheet.title":"경력기술서 작성 네 단계","lib.sheet.lead":"경력기술서는 이력서와 다릅니다. '무엇을 했는지'보다 '어떻게 했고 무엇이 달라졌는지'를 씁니다.","lib.sheet.steps":["회사별로 나누고, 각 회사에서 맡은 일을 3~5개로 줄입니다. 모든 일을 다 쓰지 않습니다.","각 항목을 '상황 → 한 일 → 결과'로 씁니다. 결과에는 가능하면 숫자를 넣습니다.","지원하는 직무와 닿는 항목을 맨 위로 올립니다. 순서만 바꿔도 읽히는 느낌이 달라집니다.","A4 두 장을 넘기지 않습니다. 긴 문서는 읽히지 않습니다."],"lib.sheet.exTitle":"항목 예시","lib.sheet.example":"생산 라인 품질 개선 (2019~2021) — 라인 3개에서 같은 불량이 반복되었습니다. 3주간 불량 발생 시간대를 기록해 원인을 특정했고, 작업 표준과 점검표를 다시 만들었습니다. 불량률이 3%에서 1%로 낮아졌고, 이 표준은 다른 라인에도 적용되었습니다.","lib.ready.title":"준비해 가면 좋은 것","lib.ready.lead":"모두 갖출 필요는 없습니다. 있는 것만 챙겨 가면 상담이 빨라집니다.","lib.ready.items":["신분증","경력 메모(연도·회사·한 일·성과)","이력서·자기소개서 사본(있으면)","자격증·면허 사본(있으면)","최근 구직 활동 기록(지원한 곳·결과)","궁금한 것 세 가지를 적은 메모"],"lib.ready.flowTitle":"첫 상담에서 이렇게 진행됩니다","lib.ready.flow":["지금 상황과 해 온 일을 이야기합니다(20~30분).","강점과 옮겨 갈 수 있는 지점을 함께 정리합니다.","필요한 훈련·자격과 준비 순서를 정합니다.","다음 상담 날짜와 할 일을 정해 돌아갑니다."]},"centerProgs":[{"n":"생애경력설계","d":"40세 이상 재직자·구직자 대상 교육과 1:1 상담. 재직 중 준비에 적합합니다."},{"n":"전직지원","d":"직무 전환을 준비하는 사람에게 필요한 정보와 상담을 제공합니다."},{"n":"지역 특화 서비스","d":"지역 산업에 맞춘 직무 교육과 채용 연계를 운영합니다(대구는 보건 업종 중심)."},{"n":"취업 알선·채용 연계","d":"지역 구인처와 구직자를 연결합니다."},{"n":"1:1 경력 상담","d":"경력 정리부터 지원 서류까지 개인별로 상담합니다."}],"centerDocs":["신분증","경력 메모","이력서·자기소개서(있으면)","자격증·면허 사본(있으면)","궁금한 점 메모"],"centerApply":["센터 홈페이지에서 프로그램과 일정을 확인합니다.","전화 또는 방문으로 상담을 신청합니다(번호는 센터 홈페이지).","첫 상담에서 경력을 정리하고 다음 단계를 정합니다."],"centerNews":["노사발전재단이 직영하는 중장년내일센터 12곳 중 2곳을 올해 ‘경력개발센터’로 시범 운영하고 있습니다. 앞으로 모든 센터로 늘릴 계획입니다.","경력 개발은 ‘경력 진단 → 경력 설계 → 역량 개발’ 순서로 봅니다. 진단은 지금까지의 경력을 돌아보는 일, 설계는 어디로 갈지 정하는 일, 역량 개발은 무엇을 준비할지 정하는 일입니다.","지금까지는 퇴직 후 취업을 돕는 일이 중심이었는데, 재직할 때부터 미리 경력을 준비하도록 바꾸고 있습니다.","40세 이상을 대상으로 2년마다 건강검진처럼 경력을 진단하는 ‘정기 경력진단제도’를 준비하고 있습니다(아직 도입 전입니다).","중장년은 20~30년의 일 경험이 있지만 산업·기술 변화로 그 경험을 그대로 쓰기 어렵습니다. 그래서 지역의 직무 교육과 연결합니다.","12개 센터가 지역 특화 산업을 발굴해 맞춤 직무 교육과 채용을 지원합니다. 대구의 보건 업종은 대전·광주까지 넓혀 운영합니다."],"centerSrc":"출처: 서울경제 「중장년층, 경력개발이 필요하다」(2026-10-01) · 고용24 중장년내일센터 안내. 기사에 없는 내용은 일반 명칭으로 표시했습니다.","faq":[{"q":"상담에 돈이 드나요?","a":"재단 공식 안내와 방송 인터뷰 기준으로 무료로 운영됩니다. 다만 프로그램별로 대상과 인원이 다를 수 있으니 신청 전에 센터에 확인하십시오."},{"q":"40세가 안 되는데 받을 수 있나요?","a":"이 페이지는 40세 이상 중장년을 기준으로 만들었습니다. 대상 여부는 센터에 확인하십시오."},{"q":"이력서가 없어도 상담받을 수 있나요?","a":"가능합니다. 경력 메모만 있으면 첫 상담을 시작할 수 있습니다. 서류는 상담하면서 함께 만듭니다."},{"q":"회사를 다니면서도 받을 수 있나요?","a":"재직자를 위한 프로그램(생애경력설계 등)이 있습니다. 다만 상담 가능한 시간은 센터에 확인하십시오."},{"q":"상담은 얼마나 걸리고, 어떻게 예약하나요?","a":"상담 소요 시간과 예약 방법은 확인된 자료가 없어 이 페이지에 적지 않았습니다. 센터 홈페이지에서 확인하십시오."},{"q":"진단 결과대로 하면 취업되나요?","a":"아닙니다. 이 진단은 상담 전에 상황을 정리하는 교육용 예시입니다. 취업 여부는 채용 절차에 따라 달라집니다."},{"q":"입력한 내용이 저장되나요?","a":"저장되지 않습니다. 이 페이지는 서버로 아무것도 보내지 않고, 새로고침하면 입력한 내용이 사라집니다."},{"q":"곧 퇴직 예정인데 미리 상담받을 수 있나요?","a":"재직 중에 미리 준비하는 것이 가장 좋습니다. 퇴직 전에 경력을 정리해 두면 준비 기간이 크게 줄어듭니다."}]}</script>
+<script>
+var D = JSON.parse(document.getElementById('data').textContent);
+function el(i){ return document.getElementById(i); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+/* ---- 진단 문항 ---- */
+var Q = [
+ {a:'A', t:'지금까지 해 온 일을 시간 순서대로 설명할 수 있다.'},
+ {a:'A', t:'일을 그만두게 된 이유를 정리해 두었다.'},
+ {a:'A', t:'앞으로 3년 안에 하고 싶은 일의 방향이 있다.'},
+ {a:'B', t:'내가 잘하는 일을 두 가지 이상 말할 수 있다.'},
+ {a:'B', t:'최근 3년 안에 배운 것(교육·자격·현장 경험)이 있다.'},
+ {a:'B', t:'내 경력에 맞는 직무 이름을 알고 있다.'},
+ {a:'C', t:'최근 1년 안에 이력서를 써 본 적이 있다.'},
+ {a:'C', t:'지원하려는 회사나 기관을 두 곳 이상 찾아 두었다.'},
+ {a:'D', t:'일할 수 있는 시간과 장소의 조건이 정리되어 있다.'},
+ {a:'D', t:'도움을 받을 수 있는 사람이나 기관이 있다.'}
+];
+var AREA = {A:'경력 정리', B:'역량·강점', C:'구직 준비', D:'조건·지원'};
+var AREA_NOTE = {
+ A:'해 온 일을 시간 순서로 펴 놓는 것부터 시작하십시오. 첫 상담에서 30분이면 정리됩니다.',
+ B:'잘하는 일을 두세 가지로 적어 보십시오. 자격·훈련은 나중에 채워도 됩니다.',
+ C:'이력서 초안과 지원할 곳 두 곳만 정하면 상담이 훨씬 짧아집니다.',
+ D:'일할 수 있는 시간·장소와 주변의 도움을 먼저 정하면 맞는 자리를 찾기 쉬워집니다.'
+};
+var SCALE = ['전혀 아니다','아니다','보통','그렇다','매우 그렇다'];
+var ans = new Array(Q.length).fill(0);
+var qs = el('qs');
+Q.forEach(function(q,i){
+  var d = document.createElement('div'); d.className='q';
+  var h = '<p>'+(i+1)+'. '+esc(q.t)+'</p><div class="scale">';
+  for(var v=1; v<=5; v++){
+    h += '<label><input type="radio" name="q'+i+'" value="'+v+'"><span>'+v+'<br>'+SCALE[v-1]+'</span></label>';
+  }
+  h += '</div>';
+  d.innerHTML = h;
+  qs.appendChild(d);
+  d.addEventListener('change', function(e){ if(e.target.name==='q'+i){ ans[i]=+e.target.value; } });
+});
+
+function run(){
+  if(ans.indexOf(0) !== -1){ alert('아직 답하지 않은 문항이 있습니다. 모두 골라 주십시오.'); return; }
+  var total = ans.reduce(function(a,b){return a+b;},0);
+  var area = {A:0,B:0,C:0,D:0}, cnt = {A:0,B:0,C:0,D:0};
+  Q.forEach(function(q,i){ area[q.a]+=ans[i]; cnt[q.a]++; });
+  var band, head;
+  if(total >= 40){ band='방향이 비교적 분명한 상태'; head='지금은 정리한 것을 서류와 면접 말로 바꾸는 단계입니다.'; }
+  else if(total >= 28){ band='방향은 있으나 정리가 필요한 상태'; head='하고 싶은 일은 있지만, 근거와 순서를 정리하면 훨씬 빨라집니다.'; }
+  else { band='경력을 처음부터 점검할 단계'; head='한 번에 다 하려 하지 말고, 경력 정리부터 하나씩 하십시오.'; }
+  var low = 'A', lowv = 99;
+  ['A','B','C','D'].forEach(function(k){ if(area[k] < lowv){ lowv=area[k]; low=k; } });
+
+  var h = '<p class="head">진단 결과</p>';
+  h += '<p class="lead">'+esc(head)+'</p>';
+  h += '<p><span class="score">'+total+'</span> <small>/ 50점 · '+esc(band)+'</small></p>';
+  h += '<h3>영역별</h3>';
+  ['A','B','C','D'].forEach(function(k){
+    var pct = Math.round(area[k]/(cnt[k]*5)*100);
+    h += '<div class="area"><b>'+esc(AREA[k])+'</b><div class="bar"><i style="width:'+pct+'%"></i></div><em>'+area[k]+'/'+(cnt[k]*5)+'</em></div>';
+  });
+  h += '<h3>먼저 이야기할 것</h3><p><b>'+esc(AREA[low])+'</b> — '+esc(AREA_NOTE[low])+'</p>';
+  h += '<h3>다음 단계</h3><ul>';
+  h += '<li>이 결과를 인쇄하거나 복사해 상담 자리에 가져가십시오.</li>';
+  h += '<li>경력 메모(연도·회사·한 일·성과)와 신분증을 챙기십시오. 이력서가 없어도 됩니다.</li>';
+  h += '<li>센터에 방문 상담을 예약하고, 첫 상담에서 경력설계까지 이어서 이야기하십시오.</li>';
+  h += '</ul>';
+  h += '<p class="mini">이 결과는 정식 검사가 아니라 상담 전 정리를 돕는 교육용 도구입니다.</p>';
+  el('resBody').innerHTML = h;
+  el('res').hidden = false;
+  el('res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+el('runBtn').addEventListener('click', run);
+el('resetBtn').addEventListener('click', function(){
+  ans = new Array(Q.length).fill(0);
+  el('qs').querySelectorAll('input').forEach(function(x){ x.checked=false; });
+  el('res').hidden = true;
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+el('copyBtn').addEventListener('click', function(){
+  var t = el('resBody').innerText;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){alert('복사했습니다.');}, fb);
+  } else fb();
+  function fb(){ el('copyPanel').hidden=false; el('copyArea').value=t; el('copyArea').select(); }
+});
+el('printBtn').addEventListener('click', function(){ window.print(); });
+
+/* ---- 프로그램 / 자료 ---- */
+var P = el('progs');
+(D.centerProgs||[]).forEach(function(p){
+  var d=document.createElement('div'); d.className='kv';
+  d.innerHTML='<b>'+esc(p.n)+'</b><span>'+esc(p.d)+'</span>';
+  P.appendChild(d);
+});
+el('libResume').innerHTML = '<ul>'+D.lib['lib.resume.items'].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
+el('libEx').innerHTML = D.lib['lib.resume.examples'].map(function(e){
+  return '<p>'+esc(e.t)+'</p><p class="mini" style="margin-bottom:14px">→ '+esc(e.n)+'</p>';
+}).join('');
+el('libInterview').innerHTML = D.lib['lib.interview.items'].map(function(x){
+  return '<p><b>Q. '+esc(x.q)+'</b><br>'+esc(x.a)+'</p>';
+}).join('');
+el('libSheet').innerHTML = '<ol>'+D.lib['lib.sheet.steps'].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>'
+  + '<p class="mini">예시 — '+esc(D.lib['lib.sheet.example'])+'</p>';
+el('libReady').innerHTML = '<ul>'+D.lib['lib.ready.items'].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
+  + '<h3>첫 상담에서는 이렇게 진행됩니다</h3><ol>'+D.lib['lib.ready.flow'].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>';
+
+var F = el('faq');
+(D.faq||[]).slice(0,6).forEach(function(f,i){
+  var d=document.createElement('details');
+  d.innerHTML='<summary>'+esc(f.q)+'</summary><div class="body">'+esc(f.a)+'</div>';
+  F.appendChild(d);
+});
+el('srcNote').textContent = '출처: ' + D.centerSrc;
+</script>
+</body>
+</html>

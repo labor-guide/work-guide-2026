@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강원센터 · 중장년 취업지원·상담 안내</title>
+<style>:root{
+  --accent:#1b3f7a;
+  --ink:#15202e;
+  --muted:#5c6878;
+  --line:#dde3ec;
+  --soft:#f5f7fb;
+  --warn:#8a4b00;
+  --warnbg:#fdf4e6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:#fff;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+  font-size:17px;line-height:1.75;word-break:keep-all;
+}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px 72px}
+a{color:var(--accent)}
+.top{padding:26px 0 14px;border-bottom:4px solid var(--accent);margin-bottom:20px}
+.eyebrow{margin:0 0 6px;font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+h1{margin:0 0 10px;font-size:1.6rem;line-height:1.35;letter-spacing:-.02em}
+.top p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.65}
+.back{display:inline-block;margin:0 0 14px;font-size:.92rem;font-weight:700;text-decoration:none;color:var(--accent)}
+h2{margin:0 0 12px;font-size:1.16rem;line-height:1.45}
+h3{margin:20px 0 8px;font-size:1rem;line-height:1.5}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:1.3em}
+li{margin:0 0 8px}
+small{font-size:.84rem}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px 18px;margin:0 0 16px}
+.card.tight{padding:16px 16px 6px}
+.note{background:var(--soft);border-radius:10px;padding:13px 15px;margin:0 0 14px;font-size:.94rem;color:#33404f;line-height:1.7}
+.note.warn{background:var(--warnbg);color:var(--warn)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:50px;padding:12px 18px;border-radius:12px;border:1.5px solid var(--line);
+  background:#fff;color:var(--ink);font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;
+}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{min-height:44px;padding:9px 14px;font-size:.92rem;border-radius:10px}
+.btn:active{opacity:.85}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+label.fld{display:block;margin:0 0 12px}
+label.fld span{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin:0 0 5px}
+input[type=text],select,textarea{
+  width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:1rem;color:var(--ink);background:#fff;
+}
+textarea{min-height:96px;line-height:1.6}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr}
+@media(min-width:560px){.g3{grid-template-columns:1fr 1fr 1fr}}
+.pick{
+  display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;
+  min-height:60px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;
+  background:#fff;color:var(--ink);font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;line-height:1.4;
+}
+.pick small{font-weight:400;color:var(--muted);font-size:.82rem;line-height:1.4}
+.pick[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.pick .nat{font-size:1.02rem}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700;margin:0 4px 4px 0}
+.sit{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(min-width:560px){.sit{grid-template-columns:1fr 1fr 1fr}}
+.sit button{min-height:88px}
+.kv{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.97rem}
+.kv:first-child{border-top:0}
+.kv b{flex:0 0 5.6em;font-weight:700;color:#25303f}
+.kv span{flex:1 1 auto}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+.chk:first-of-type{border-top:0}
+.chk input{width:24px;height:24px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--accent)}
+.chk span{font-size:.98rem;line-height:1.6}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q>p{margin:0 0 8px;font-weight:700;font-size:1rem;line-height:1.55}
+.q .hint{margin:0 0 8px;font-size:.86rem;color:var(--muted);font-weight:400}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.scale label{display:flex;flex-direction:column;align-items:center;gap:3px;border:1.5px solid var(--line);border-radius:9px;padding:7px 2px;font-size:.74rem;color:var(--muted);cursor:pointer;text-align:center;line-height:1.3}
+.scale input{width:19px;height:19px;accent-color:var(--accent)}
+.scale label:has(input:checked){border-color:var(--accent);background:var(--soft);color:var(--ink);font-weight:700}
+.opts{display:grid;gap:6px}
+.opts label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;font-size:.95rem;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto}
+.opts label:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 0 8px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.notice{border:1.5px solid var(--accent);border-radius:14px;padding:20px 18px;margin:0 0 16px}
+.notice .lead{font-size:1.12rem;font-weight:700;line-height:1.55;margin:0 0 12px}
+.notice .head{font-size:.9rem;font-weight:700;color:var(--accent);margin:0 0 6px}
+.notice ol{padding-left:1.25em}
+.notice li{font-size:1.02rem;margin-bottom:9px;line-height:1.7}
+.contact{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:12px 13px;font-weight:700;font-size:.97rem;line-height:1.65;margin:0 0 12px}
+.mini{font-size:.82rem;color:var(--muted);line-height:1.6;margin:0}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:0 0 12px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;line-height:1.6}
+th{background:var(--soft);font-size:.86rem}
+details{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:0 0 10px}
+details summary{cursor:pointer;font-weight:700;padding:13px 0;font-size:.97rem;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";float:right;color:var(--accent);font-weight:700}
+details[open] summary::after{content:"−"}
+details .body{padding:0 0 12px;font-size:.95rem}
+.step{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.step .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.step .t{flex:1 1 auto;font-size:.97rem}
+.step .t b{display:block;margin:0 0 2px}
+.step .t span{color:#3d4a5c;font-size:.92rem}
+.score{font-size:2rem;font-weight:800;color:var(--accent);line-height:1.2}
+.area{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.94rem}
+.area:first-of-type{border-top:0}
+.area b{flex:0 0 6.6em}
+.area .bar{flex:1 1 auto;margin:0}
+.area em{flex:0 0 auto;font-style:normal;font-weight:700;font-size:.84rem;color:var(--accent)}
+footer{margin:32px 0 0;padding-top:16px;border-top:1px solid var(--line);color:#697585;font-size:.82rem;line-height:1.75}
+footer p{margin:0 0 6px}
+.credit{font-size:.86rem;color:#3d4a5c;line-height:1.75}
+.tiles{display:grid;gap:14px}
+@media(min-width:620px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{display:block;border:1px solid var(--line);border-radius:15px;padding:20px 18px;text-decoration:none;color:inherit}
+.tile:hover{border-color:var(--accent)}
+.tile h2{font-size:1.1rem;margin:0 0 6px;color:var(--accent)}
+.tile p{margin:0 0 10px;font-size:.94rem;color:#3d4a5c;line-height:1.7}
+.tile .go{font-size:.9rem;font-weight:700;color:var(--accent)}
+@media print{
+  body{font-size:11.5pt;line-height:1.6}
+  .wrap{max-width:none;padding:0}
+  .noprint{display:none!important}
+  .card,.notice,details{border:1px solid #999;break-inside:avoid;padding:10px 12px;margin:0 0 10px}
+  .top{border-bottom:2px solid #333;padding:0 0 8px;margin:0 0 10px}
+  a{color:#000;text-decoration:none}
+  .note,.contact,.tag,th{background:#fff!important}
+  .note,.contact{border:1px solid #999}
+  .step .n{background:#fff;color:#000;border:1px solid #333}
+  .sit,.grid,.scale{display:none}
+  footer{border-top:1px solid #999}
+  h1{font-size:15pt}
+  h2{font-size:12.5pt}
+  .notice .lead{font-size:12pt}
+}
+</style>
+<style>:root{--accent:#14496b}.card h2{font-size:1.1rem}#out .notice .lead{font-size:1.06rem}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back noprint" href="../../">← 전체 목록</a>
+    <p class="eyebrow">강원센터</p>
+    <h1>중장년 취업지원·상담 안내</h1>
+    <p>이 페이지는 강원센터가 바로 쓰실 수 있도록 만든 실습 결과물입니다.</p>
+  </header>
+
+  <p class="note noprint">상담 자리에서 같은 설명을 몇 번씩 되풀이하고 계시다면, 상황 카드를 하나 누르십시오. 그 자리에서 읽어 드릴 문장과 준비물, 연락처가 나옵니다. 전화를 받으실 때 쓰는 스크립트도 아래에 있습니다.</p>
+
+  <section>
+    <h2>상황 카드 <small style="font-weight:400;color:#5c6878">16개</small></h2>
+    <div class="row noprint">
+      <input type="text" id="q" placeholder="단어로 찾기 (예: 실업급여, 퇴직금, 정년)" style="flex:1 1 220px;min-width:0">
+    </div>
+    <div class="row noprint" id="filters"></div>
+    <div class="grid g2" id="cardGrid"></div>
+  </section>
+
+  <section id="out" hidden style="margin-top:26px">
+    <div class="row noprint">
+      <button class="btn primary sm" id="copyBtn">문장 복사</button>
+      <button class="btn sm" id="printBtn">인쇄·PDF</button>
+      <button class="btn sm" id="closeBtn">접기</button>
+    </div>
+
+    <div class="card tight noprint">
+      <h3 style="margin-top:4px">조건 넣기 <small style="font-weight:400;color:#5c6878">(모르면 그대로 두십시오)</small></h3>
+      <div class="grid g2">
+        <label class="fld"><span>나이대</span>
+          <select id="fAge"><option value="">고르지 않음</option><option>40대</option><option>50대</option><option>60대</option><option>65세 이상</option></select>
+        </label>
+        <label class="fld"><span>지금 상황</span>
+          <select id="fSit"><option value="">고르지 않음</option><option>재직 중</option><option>퇴직 예정</option><option>퇴직 후 구직 중</option><option>일용·단시간 근무</option><option>사업주</option></select>
+        </label>
+        <label class="fld"><span>고용보험 가입기간</span>
+          <select id="fIns"><option value="">고르지 않음</option><option>1년 미만</option><option>1~3년</option><option>3~5년</option><option>5~10년</option><option>10년 이상</option></select>
+        </label>
+        <label class="fld"><span>원하시는 것</span>
+          <select id="fWant"><option value="">고르지 않음</option><option>설명 듣기</option><option>서류 준비</option><option>훈련·자격</option><option>지원금 확인</option><option>일자리 연결</option></select>
+        </label>
+      </div>
+    </div>
+
+    <div class="notice" id="notice"></div>
+
+    <div id="copyPanel" class="noprint" hidden>
+      <p class="mini" style="margin-bottom:6px">아래 글을 길게 눌러 전체를 선택한 뒤 ‘복사’를 눌러 주세요.</p>
+      <textarea id="copyArea" readonly></textarea>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:28px">
+    <h2>상담 신청 전 확인 체크리스트</h2>
+    <p class="mini" style="margin-bottom:10px">전화를 받으실 때 이 순서로 확인하시면 통화가 짧아집니다. 화면에서 체크해도 되고, 인쇄해서 쓰셔도 됩니다.</p>
+    <div class="bar noprint"><i id="ckBar"></i></div>
+    <p class="mini noprint" id="ckCount" style="margin-bottom:10px">0 / 10 확인</p>
+    <div id="ckList"></div>
+  </section>
+
+  <section class="card">
+    <h2>준비 서류</h2>
+    <div class="kv"><b>꼭</b><span>신분증</span></div>
+    <div class="kv"><b>있으면</b><span>이력서, 경력 메모(연도·회사·한 일·성과), 자격증·면허 사본, 최근 구직 활동 기록</span></div>
+    <div class="kv"><b>메모</b><span>궁금한 것 세 가지를 적어 오시면 상담이 빨라집니다.</span></div>
+    <p class="mini" style="margin-top:10px">모두 갖출 필요는 없습니다. 신분증만 있으면 첫 상담을 시작할 수 있습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>센터 프로그램</h2>
+    <div class="kv"><b>생애경력설계</b><span>경력을 점검하고 장단기 경력계획을 세우는 프로그램과 1:1 상담. 재직 중에 미리 준비할 때 적합합니다.</span></div>
+    <div class="kv"><b>전직스쿨</b><span>퇴직(예정)자의 실직 불안을 줄이고 새로운 경력 목표를 세우는 프로그램입니다.</span></div>
+    <div class="kv"><b>재도약</b><span>구직자를 위한 구직기술 향상 과정. 20시간, 무료, 집체교육으로 운영됩니다.</span></div>
+    <div class="kv"><b>내일이음패키지</b><span>일자리 발굴부터 생애경력설계, 훈련·일경험, 취업알선, 장려금까지 묶어서 지원합니다.</span></div>
+    <p class="mini" style="margin-top:10px">대상은 40세 이상 구직자·재직자(퇴직예정자)와 중장년을 고용하려는 사업주입니다. 과정별 일정과 인원은 센터에 확인하십시오.</p>
+  </section>
+
+  <section class="card">
+    <h2>전화 상담 스크립트</h2>
+    <h3>받으실 때 — 이 순서로 읽으시면 됩니다</h3>
+    <div class="step"><div class="n">1</div><div class="t"><b>인사와 소속</b><span>“안녕하세요, 강원중장년내일센터입니다. 무엇을 도와드릴까요?”</span></div></div>
+    <div class="step"><div class="n">2</div><div class="t"><b>상황 확인</b><span>“지금 일을 구하고 계신지, 다니시는 중인지 여쭤봐도 될까요?” · “퇴직하신 지는 얼마나 되셨습니까?”</span></div></div>
+    <div class="step"><div class="n">3</div><div class="t"><b>원하는 것 확인</b><span>“경력 정리를 원하시는지, 훈련이나 자격을 원하시는지, 받으실 수 있는 지원을 확인하고 싶으신지 말씀해 주세요.”</span></div></div>
+    <div class="step"><div class="n">4</div><div class="t"><b>안내</b><span>“만 40세 이상이시면 1:1 상담을 무료로 받으실 수 있습니다. 신분증만 챙겨 오시면 됩니다.”</span></div></div>
+    <div class="step"><div class="n">5</div><div class="t"><b>다음 단계</b><span>“가능하신 요일과 시간을 알려 주시면 상담 일정을 잡아 드리겠습니다. 오시는 길과 담당자 이름은 문자로 보내 드리겠습니다.”</span></div></div>
+    <h3>전화하실 때 — 이렇게 말하시면 됩니다</h3>
+    <p>“안녕하세요. 40세 이상인데 취업 상담을 받고 싶습니다. 신분증만 있으면 되는지, 언제 방문하면 되는지 알려 주세요.”</p>
+    <p class="mini">상담 내용은 개인정보이므로, 통화 내용을 다른 사람에게 전달하지 않도록 주의하십시오.</p>
+  </section>
+
+  <section class="card">
+    <h2>센터와 창구</h2>
+    <div class="kv"><b>본센터</b><span><b>강원중장년내일센터</b> · 강원 원주시 남원로 528, 2층(단구동) · 033-735-0971</span></div>
+    <div class="kv"><b>춘천</b><span>춘천고용복지+센터 2층 · 춘천시 퇴계농공로 9 · 033-250-1958</span></div>
+    <div class="kv"><b>강릉</b><span>강릉고용복지+센터 2층 · 강릉시 강릉대로 176 · 033-610-1929</span></div>
+    <div class="kv"><b>속초</b><span>속초고용복지+센터 3층 · 속초시 동해대로 4178 · 033-630-1935</span></div>
+    <div class="kv"><b>전국</b><span>고용노동부 고객상담센터 1350 · 평일 09~18시</span></div>
+    <p class="mini" style="margin-top:10px">센터 운영시간과 예약 방법은 공개 자료에 없어 이 페이지에 넣지 않았습니다. 전화로 확인하십시오. 담당자 이름·직통번호는 아래에 넣어 쓰십시오.</p>
+    <div class="kv"><b>담당자</b><span>※ 담당자 이름·직통번호를 여기에 넣으세요</span></div>
+    <div class="kv"><b>운영시간</b><span>※ 운영시간을 여기에 넣으세요</span></div>
+  </section>
+
+  <footer>
+    <p>※ 이 페이지의 금액·기간·요건은 2026-12-02에 확인한 공개 자료를 바탕으로 합니다. 최종 판단은 고용센터·근로복지공단·국민연금공단·국민건강보험공단 등 해당 기관에서 하십시오.</p>
+    <p>※ 제도·연락처는 담당 부서에서 최신 내용으로 확인 후 사용하세요.</p>
+  </footer>
+</div>
+
+<script id="data" type="application/json">{"cards":{"benefit-apply":{"group":"jobseeker","icon":"wallet","title":"실업급여 신청","sub":"회사를 그만두었는데 아직 신청하지 않았다면","badges":["40세 이상","퇴직 후","180일"],"facts":[{"l":"하루 지급액","v":"66,048~68,100원"}],"sum":["{p}님, 지금 먼저 하실 일은 실업급여(구직급여) 수급 신청입니다.","퇴직 전 18개월 가운데 고용보험 가입기간이 180일 이상이면 신청하실 수 있습니다. (지금 넣으신 기간: {ins})","받으실 수 있는 기간은 나이와 가입기간에 따라 다릅니다. 하루 지급액은 66,048원에서 68,100원 사이입니다(2026년 기준). 고용센터에서 확인하십시오."],"steps":[{"k":"w1","t":"고용24에서 구직등록을 하십시오. (work24.go.kr)"},{"k":"w2","t":"거주지 고용센터에 수급 신청을 하십시오. 온라인 신청도 됩니다."},{"k":"w3","t":"회사에 이직확인서 발급을 요청하십시오. 회사가 내주지 않으면 고용센터에 알리시면 됩니다."}],"docs":["신분증","이직확인서(회사 발급)","본인 명의 통장"],"contacts":[{"n":"고용노동부 고객상담센터","t":"1350","h":"평일 09~18시"},{"n":"강원중장년내일센터(원주)","t":"033-735-0971","h":"전화로 확인"}],"myths":[{"q":"65세가 넘으면 실업급여를 못 받는다","a":"65세 이후에 새로 고용보험에 가입한 경우는 적용되지 않습니다. 그 전 가입기간은 고용센터에서 확인하실 수 있습니다."}],"basis":"고용보험법 제40조·별표 1 · 고용노동부 보도자료 2025-12-16","verify":"이직확인서에 적힌 이직 사유와 가입기간에 따라 달라집니다.","limit":"가입기간이 1년 미만이면 180일을 채우지 못할 수 있습니다. 고용센터에서 확인하십시오.","tags":["실업급여","구직급여","수급","이직확인서","고용24","퇴직"]},"benefit-work":{"group":"jobseeker","icon":"clock","title":"수급 중 일하기","sub":"실업급여를 받으면서 잠깐 일을 하려고 한다면","badges":["수급 중","단기 근로"],"facts":[{"l":"조기재취업수당","v":"남은 급여의 1/2"}],"sum":["{p}님, 일을 하시면 그 사실을 실업인정 때 꼭 신고하셔야 합니다.","신고하지 않으면 나중에 급여를 돌려내야 할 수 있고, 다음 신청에도 영향이 있습니다.","12개월 넘게 계속 일하시고 남은 급여일수가 1/2 이상이면 조기재취업수당을 신청하실 수 있습니다."],"steps":[{"k":"w1","t":"실업인정일에 근무한 날과 받은 돈을 신고하십시오."},{"k":"w2","t":"12개월 넘게 계속 일하게 되면 조기재취업수당을 신청하십시오."},{"k":"w3","t":"새 직장에서 고용보험에 가입되었는지 확인하십시오."}],"docs":["근로계약서","급여명세서","실업인정 신청서"],"contacts":[{"n":"고용노동부 고객상담센터","t":"1350","h":"평일 09~18시"}],"myths":[{"q":"하루만 일해도 신고해야 하나","a":"근무한 날과 받은 돈은 실업인정 때 신고하셔야 합니다. 하루 단위로 계산합니다."}],"basis":"고용보험법 제64조 · 고용노동부 「고용보험 안내」 2026.2","verify":"수급 중 일한 기간의 급여 계산은 고용센터에서 확인하십시오.","limit":"","tags":["알바","단기","실업인정","조기재취업수당"]},"severance":{"group":"jobseeker","icon":"receipt","title":"퇴직금","sub":"1년 넘게 일했는데 퇴직금을 못 받았다면","badges":["1년 이상","주 15시간 이상"],"facts":[{"l":"지급 기한","v":"퇴직일부터 14일"}],"sum":["{p}님, 1년 이상 계속 일하시고 주 15시간 넘게 일하셨다면 퇴직금을 받으실 수 있습니다.","퇴직금은 1년에 30일분 이상의 평균임금이고, 퇴직일부터 14일 안에 받으셔야 합니다.","받지 못하셨다면 청구권이 3년이므로, 그 전에 고용노동부에 진정을 넣으실 수 있습니다."],"steps":[{"k":"w1","t":"회사에 퇴직금 명세와 지급일을 서면으로 요청하십시오."},{"k":"w2","t":"14일이 지나도 지급되지 않으면 1350에 상담하십시오."},{"k":"w3","t":"관할 고용노동관서에 임금체불 진정을 넣으십시오. 온라인도 됩니다."}],"docs":["근로계약서","급여명세서 또는 통장 거래내역","퇴직을 보여 주는 자료(사직서·문자)"],"contacts":[{"n":"고용노동부 고객상담센터","t":"1350","h":"평일 09~18시"},{"n":"관할 고용노동관서","t":"","h":"1350에서 안내"}],"myths":[{"q":"1년을 하루 못 채우면 퇴직금이 없다","a":"1년 미만이면 퇴직금을 줄 법적 의무는 없습니다. 다만 회사 규정이나 계약에서 정했다면 받으실 수 있습니다."},{"q":"권고사직이면 퇴직금이 없다","a":"퇴직금은 그만두는 이유와 관계없이 요건을 갖추면 지급됩니다."}],"basis":"근로자퇴직급여 보장법 제4·8·9·10조","verify":"근무기간 계산과 평균임금 산정은 근로계약과 급여 자료로 확인해야 합니다.","limit":"","tags":["퇴직금","임금체불","진정","14일","평균임금"]},"pension-credit":{"group":"jobseeker","icon":"shield","title":"국민연금 실업크레딧","sub":"실업급여를 받는 동안 국민연금이 끊길까 걱정된다면","badges":["18~60세","수급자"],"facts":[{"l":"보험료 지원","v":"75% (본인 25%)"}],"sum":["{p}님, 구직급여를 받으시는 동안 국민연금 보험료의 75%를 지원받으실 수 있습니다. 이를 실업크레딧이라고 합니다.","본인이 내는 몫은 25%이고, 생애 동안 최대 12개월까지 지원됩니다.","구직급여가 끝난 다음 달 15일까지 신청하셔야 하니, 받으시는 동안 미리 챙기십시오."],"steps":[{"k":"w1","t":"국민연금 가입 이력과 수급 중인지 확인하십시오."},{"k":"w2","t":"국민연금공단(1355)이나 주민센터에 실업크레딧을 신청하십시오."},{"k":"w3","t":"구직급여가 끝난 다음 달 15일 전까지 신청되었는지 확인하십시오."}],"docs":["신분증","구직급여 수급 확인서","본인 명의 통장"],"contacts":[{"n":"국민연금공단","t":"1355","h":"평일 09~18시"},{"n":"주민센터","t":"","h":"방문 신청"}],"myths":[{"q":"신청하면 나중에 연금이 줄어든다","a":"가입기간이 늘어나므로 연금액은 오히려 늘어납니다. 내시는 돈은 25%뿐입니다."}],"basis":"국민연금법 제19조의2 · 정부24 실업크레딧 안내","verify":"인정소득과 가입 이력에 따라 지원액이 달라집니다.","limit":"만 60세가 넘으시면 실업크레딧 대상이 아닐 수 있습니다. 국민연금공단에 확인하십시오.","tags":["국민연금","크레딧","보험료","1355"]},"health-continue":{"group":"jobseeker","icon":"heart","title":"건강보험 임의계속가입","sub":"퇴직하고 나니 건강보험료 고지서가 크게 나왔다면","badges":["퇴직 후 2개월","18개월 중 1년"],"facts":[{"l":"가입 기간","v":"최대 36개월"}],"sum":["{p}님, 퇴직 전 18개월 중 1년 이상 직장가입자이셨다면 임의계속가입을 신청하실 수 있습니다.","퇴직 전에 내시던 보험료 수준으로 최대 36개월까지 이어가실 수 있습니다. (지금 넣으신 기간: {ins})","지역가입자 첫 보험료 납부기한부터 2개월 안에 신청해야 하니, 고지서를 받으시면 바로 확인하십시오."],"steps":[{"k":"w1","t":"지역보험료 고지서에서 납부기한을 확인하십시오."},{"k":"w2","t":"국민건강보험공단(1577-1000)에 임의계속가입을 신청하십시오."},{"k":"w3","t":"지역보험료가 더 낮다면 그대로 두셔도 됩니다. 두 금액을 견주어 보십시오."}],"docs":["신분증","퇴직 확인 서류","건강보험 자격 상실 확인서"],"contacts":[{"n":"국민건강보험공단","t":"1577-1000","h":"평일 09~18시"}],"myths":[{"q":"임의계속가입을 하면 무조건 유리하다","a":"지역보험료가 더 낮으면 그대로 두시는 편이 낫습니다. 두 금액을 비교해 보십시오."},{"q":"퇴직하면 건강보험이 바로 끊긴다","a":"직장가입 자격은 상실되지만, 임의계속가입이나 피부양자 등록으로 이어 갈 수 있습니다."}],"basis":"국민건강보험법 제110조 · 국민건강보험공단 안내","verify":"재취업하거나 피부양자가 되면 임의계속가입은 끝납니다.","limit":"직장가입 기간이 1년이 되지 않으면 신청하실 수 없습니다. 공단에 확인하십시오.","tags":["건강보험","보험료","임의계속","1577-1000","지역가입자"]},"training-card":{"group":"jobseeker","icon":"book","title":"국민내일배움카드","sub":"훈련이나 자격증을 새로 받고 싶다면","badges":["5년","300만원"],"facts":[{"l":"발급 한도","v":"300만원(+200만원)"}],"sum":["{p}님, 훈련비를 지원받을 수 있는 국민내일배움카드를 신청하실 수 있습니다.","5년 동안 300만원까지 쓰실 수 있고, 일부 대상은 200만원을 더 받으실 수 있습니다.","훈련을 들으면서 구직활동을 하시면, 조건을 갖춘 경우 훈련장려금도 받으실 수 있습니다."],"steps":[{"k":"w1","t":"고용24에서 국민내일배움카드를 신청하십시오."},{"k":"w2","t":"가까운 직업훈련기관의 과정과 개강일을 확인하십시오."},{"k":"w3","t":"훈련을 시작하기 전에 카드 발급이 끝났는지 확인하십시오."}],"docs":["신분증","본인 명의 통장","자격증 사본(있으면)"],"contacts":[{"n":"고용24","t":"work24.go.kr","h":"24시간 신청"},{"n":"고용노동부 고객상담센터","t":"1350","h":"평일 09~18시"}],"myths":[{"q":"75세가 넘으면 카드를 못 만든다","a":"75세 이상과 공무원 등은 발급 대상에서 빠집니다. 그 밖의 중장년은 신청하실 수 있습니다."},{"q":"카드만 만들면 훈련이 다 무료다","a":"과정마다 자기부담금이 있습니다. 훈련기관에 과정별 부담금을 확인하십시오."}],"basis":"국민내일배움카드 운영규정 · 행정안전부 정책뉴스 2026-09-15","verify":"훈련장려금은 과정과 출석률에 따라 다릅니다.","limit":"","tags":["내일배움카드","훈련","자격증","훈련장려금","300만원"]},"center-service":{"group":"common","icon":"building","title":"센터 서비스 안내","sub":"중장년내일센터에서 무엇을 해 주는지 모르겠다면","badges":["40세 이상","무료"],"facts":[{"l":"이용 기간","v":"6개월"}],"sum":["{p}님, 강원중장년내일센터는 40세 이상이면 누구나 무료로 이용하실 수 있습니다.","1:1 컨설턴트와 6개월 동안 경력 정리, 이력서·면접, 구인구직 알선을 함께 하십니다.","생애경력설계, 전직스쿨, 재도약, 산업별 특화 과정도 무료로 들으실 수 있습니다. 강원의 특화 분야는 의료기기입니다."],"steps":[{"k":"w1","t":"고용24에서 회원가입을 하고 구직 신청을 하십시오."},{"k":"w2","t":"전직지원 서비스를 신청하십시오. 센터에 전화로 하셔도 됩니다."},{"k":"w3","t":"컨설턴트가 배정되면 1:1 상담을 예약하십시오."}],"docs":["신분증","이력서(있으면)","구직 신청 확인"],"contacts":[{"n":"강원중장년내일센터(원주)","t":"033-735-0971","h":"전화로 확인"},{"n":"고용노동부 고객상담센터","t":"1350","h":"평일 09~18시"}],"myths":[{"q":"센터는 취업을 꼭 시켜 주는 곳이다","a":"생애경력설계, 전직지원, 재도약, 산업별 특화를 무료로 도와드립니다. 취업은 본인 활동과 함께 이루어집니다."},{"q":"나이가 많으면 이용할 수 없다","a":"만 40세 이상이면 상한 연령이 없습니다."}],"basis":"고용24 센터소개·서비스 소개 · 노사발전재단 사업실명제 2025-04","verify":"센터 운영시간과 예약 방법은 공개 자료에 없습니다. 전화로 확인하십시오.","limit":"","tags":["센터","무료","상담","1:1","생애경력설계","전직"]},"career-support":{"group":"jobseeker","icon":"target","title":"중장년 경력지원제","sub":"자격은 있는데 일한 경력이 짧다면","badges":["50~65세","4~12주"],"facts":[{"l":"참여수당","v":"4주 최대 150만원"}],"sum":["{p}님, 만 50세에서 65세 사이이시고 일경험이 필요하다면 중장년 경력지원제에 참여하실 수 있습니다.","4주에서 12주 동안 주 30시간 한도로 일해 보시고, 4주마다 최대 150만원의 참여수당을 받으실 수 있습니다.","2026년에는 전국 2,000명 규모로 운영되므로 신청 시기가 중요합니다. (지금 넣으신 나이: {age})"],"steps":[{"k":"w1","t":"고용24에서 사업 소개와 참여 기업을 확인하십시오."},{"k":"w2","t":"센터에 참여 신청서를 내십시오."},{"k":"w3","t":"배정된 기업에서 일경험을 시작하십시오."}],"docs":["신분증","구직 신청 확인","자격증·훈련 이수증(있으면)"],"contacts":[{"n":"강원중장년내일센터(원주)","t":"033-735-0971","h":"전화로 확인"},{"n":"고용24","t":"work24.go.kr","h":"24시간"}],"myths":[{"q":"경력지원제는 아무나 참여할 수 있다","a":"만 50~65세 미취업자 가운데 자격취득·훈련을 마친 뒤 일경험이 필요하다고 인정된 분이 대상입니다."}],"basis":"고용24 중장년 경력지원제 · 고용노동부 보도자료 2026-02-09","verify":"기업 배정과 일정은 센터에서 확인하십시오.","limit":"만 50세 미만이면 이 제도 대상이 아닙니다. 다른 카드를 보십시오.","tags":["경력지원제","일경험","참여수당","150만원","50세"]},"ncs":{"group":"jobseeker","icon":"layers","title":"국민취업지원제도","sub":"취업 지원과 생활 안정을 함께 받고 싶다면","badges":["구직자","요건 확인"],"facts":[{"l":"지원 내용","v":"취업지원서비스"}],"sum":["{p}님, 국민취업지원제도는 취업지원서비스와 구직촉진수당을 함께 받는 제도입니다.","요건을 갖추신 구직자라면 신청하실 수 있고, 중장년은 2유형에 해당하는 경우가 많습니다.","지원 금액과 대상은 해마다 바뀌므로, 신청 전에 고용센터에서 확인하십시오."],"steps":[{"k":"w1","t":"고용24에서 유형별 요건을 확인하십시오."},{"k":"w2","t":"거주지 고용센터에서 상담하고 신청하십시오."},{"k":"w3","t":"취업활동계획을 함께 작성하십시오."}],"docs":["신분증","소득·재산 확인 서류","구직 신청 확인"],"contacts":[{"n":"고용노동부 고객상담센터","t":"1350","h":"평일 09~18시"},{"n":"거주지 고용센터","t":"","h":"1350에서 안내"}],"myths":[{"q":"실업급여와 같이 받을 수 있다","a":"제도마다 요건이 다릅니다. 두 제도를 함께 받을 수 있는지는 고용센터에서 확인하십시오."}],"basis":"고용24 국민취업지원제도 안내","verify":"중장년(2유형) 지원 내용과 구직촉진수당 금액은 확인하지 못했습니다. 고용센터에 문의하십시오.","limit":"","tags":["국민취업지원","구직촉진수당","2유형","취업지원"]},"resume":{"group":"jobseeker","icon":"pen","title":"이력서·면접","sub":"이력서부터 어떻게 써야 할지 막막하다면","badges":["1:1 코칭","무료"],"facts":[{"l":"코칭","v":"1:1 · 무료"}],"sum":["{p}님, 이력서와 면접은 센터에서 1:1로 함께 준비하실 수 있습니다.","지난 일을 직무·성과·기간으로 정리하면 서류를 통과할 가능성이 달라집니다.","구직서류 준비부터 지원 전략, 면접 코칭, 알선까지 순서대로 도와드립니다."],"steps":[{"k":"w1","t":"지난 직장에서 하신 일을 세 가지로 적어 오십시오."},{"k":"w2","t":"센터에 1:1 컨설팅을 예약하십시오."},{"k":"w3","t":"이력서와 자기소개서를 마친 뒤 지원하십시오."}],"docs":["경력 메모(회사·기간·한 일)","기존 이력서(있으면)","자격증 사본"],"contacts":[{"n":"강원중장년내일센터(원주)","t":"033-735-0971","h":"전화로 확인"}],"myths":[{"q":"나이가 많으면 서류에서 떨어진다","a":"경력의 기간과 성과를 구체적으로 쓰면 달라집니다. 지원 전략을 함께 세우면 도움이 됩니다."}],"basis":"고용24 전직지원 서비스 안내","verify":"","limit":"","tags":["이력서","면접","자기소개서","코칭"]},"labor-claim":{"group":"jobseeker","icon":"gavel","title":"임금체불·해고","sub":"월급을 못 받았거나 갑자기 해고를 당했다면","badges":["임금·해고","1350"],"facts":[{"l":"첫 상담","v":"1350"}],"sum":["{p}님, 임금을 받지 못하셨다면 먼저 1350에 전화해 상담하십시오.","노동관서에 진정을 넣으시면 근로감독관이 사실을 확인합니다.","이직확인서와 이직 사유를 함께 확인하시면 실업급여 신청에도 도움이 됩니다."],"steps":[{"k":"w1","t":"1350에 상담하고 필요한 서류를 확인하십시오."},{"k":"w2","t":"관할 고용노동관서에 진정서를 내십시오. 온라인도 됩니다."},{"k":"w3","t":"근로감독관 조사에 자료를 내십시오."}],"docs":["근로계약서","급여명세서·통장 내역","출퇴근 기록","해고 통지서(있으면)"],"contacts":[{"n":"고용노동부 고객상담센터","t":"1350","h":"평일 09~18시"},{"n":"관할 고용노동관서","t":"","h":"1350에서 안내"}],"myths":[{"q":"신고하면 회사에 알려져 불이익을 받는다","a":"진정인의 정보는 보호됩니다. 다만 조사 과정에서 사실 확인이 필요할 수 있습니다."},{"q":"해고는 무조건 부당하다","a":"해고 사유와 절차를 함께 봅니다. 최종 판단은 노동위원회와 법원에서 합니다."}],"basis":"근로기준법 · 고용노동부 1350 상담","verify":"해고의 정당성과 체불 금액은 개별 확인이 필요합니다.","limit":"","tags":["임금체불","해고","진정","노동청","체불"]},"senior-continue":{"group":"employer","icon":"repeat","title":"고령자 계속고용장려금","sub":"정년이 지난 직원을 계속 일하게 하려면","badges":["사업주","정년 연장·재고용"],"facts":[{"l":"지원금","v":"월 30만원(강원 40만원)"}],"sum":["{p}님, 정년을 늘리시거나 정년이 지난 직원을 다시 고용하시면 지원금을 신청하실 수 있습니다.","1명당 월 30만원이고, 강원처럼 수도권이 아닌 지역은 월 40만원입니다. 최대 3년입니다.","정년을 1년 이상 늘리거나, 정년 뒤 6개월 안에 1년 이상 계약으로 다시 고용하셔야 합니다."],"steps":[{"k":"w1","t":"취업규칙이나 단체협약에 계속고용 제도를 정하고 신고하십시오."},{"k":"w2","t":"정년이 지난 직원을 계속 고용하십시오."},{"k":"w3","t":"다음 달 1일까지 관할 지방고용노동관서에 신청하십시오."}],"docs":["사업자등록증","근로계약서","취업규칙 변경 신고서","고용보험 가입자 명부"],"contacts":[{"n":"고용노동부 고객상담센터","t":"1350","h":"평일 09~18시"},{"n":"관할 지방고용노동관서","t":"","h":"1350에서 안내"}],"myths":[{"q":"정년을 없애야만 받을 수 있다","a":"정년 연장, 정년 폐지, 정년 뒤 재고용 가운데 하나면 됩니다."},{"q":"모든 사업주가 받을 수 있다","a":"우선지원대상기업·중견기업·사회적기업이 대상입니다. 규모를 확인하십시오."}],"basis":"고용노동부 고시 제2025-115호(2026-01-01 시행) · 고령자고용법 제19조","verify":"신청 전 관할 관서에서 사업장 규모와 요건을 확인하십시오.","limit":"","tags":["계속고용","정년","장려금","40만원","재고용"]},"senior-hire":{"group":"employer","icon":"users","title":"고령자 고용지원금","sub":"60세 이상 직원을 늘리려면","badges":["사업주","60세 이상"],"facts":[{"l":"지원금","v":"1명당 분기 30만원"}],"sum":["{p}님, 60세 이상 고용보험 피보험자가 늘어나면 고령자 고용지원금을 신청하실 수 있습니다.","늘어난 1명당 분기 30만원이고, 최대 2년까지 받으실 수 있습니다.","고용보험 가입자 수로 계산하므로, 채용하신 뒤 가입 신고가 먼저입니다."],"steps":[{"k":"w1","t":"60세 이상을 채용하시고 고용보험 가입을 신고하십시오."},{"k":"w2","t":"분기가 시작되기 전에 신청서를 준비하십시오."},{"k":"w3","t":"분기마다 관할 관서에 신청하십시오."}],"docs":["사업자등록증","고용보험 가입자 명부","근로계약서"],"contacts":[{"n":"고용노동부 고객상담센터","t":"1350","h":"평일 09~18시"}],"myths":[{"q":"정규직만 해당된다","a":"고용보험에 가입된 근로자 수로 계산합니다. 계약 형태는 관할 관서에 확인하십시오."}],"basis":"고용노동부 고시 제2025-115호 · 고령자 고용안정지원금 지급 규정","verify":"사업장 규모와 피보험자 수에 따라 다를 수 있습니다.","limit":"","tags":["고용지원금","60세","분기","30만원"]},"hire-subsidy":{"group":"employer","icon":"handshake","title":"고용촉진장려금","sub":"취업지원프로그램을 마친 사람을 채용하려면","badges":["사업주","6개월 유지"],"facts":[{"l":"금액","v":"공고로 확인"}],"sum":["{p}님, 중장년내일센터의 재도약 같은 취업지원프로그램을 마친 분을 정규직으로 채용하시면 신청하실 수 있습니다.","6개월 이상 고용을 유지하셔야 하고, 금액은 기업 규모에 따라 다릅니다.","2026년 금액은 확인하지 못했습니다. 신청 전에 고용24 공고로 확인하십시오."],"steps":[{"k":"w1","t":"채용하실 분이 프로그램을 마쳤는지 확인하십시오."},{"k":"w2","t":"정규직으로 채용하시고 6개월 이상 고용을 유지하십시오."},{"k":"w3","t":"고용을 유지한 뒤 관할 관서에 신청하십시오."}],"docs":["사업자등록증","근로계약서","프로그램 이수 확인서"],"contacts":[{"n":"고용노동부 고객상담센터","t":"1350","h":"평일 09~18시"}],"myths":[{"q":"아무 프로그램이나 마치면 된다","a":"고용노동부가 정한 취업지원프로그램을 마친 분이어야 합니다. 센터에 확인하십시오."}],"basis":"고용보험법 시행령 제26조 · 고용24 제도안내(2025-10-01 수정)","verify":"2026년 지급 금액은 공고로 확인해야 합니다. 이 화면에는 금액을 쓰지 않았습니다.","limit":"","tags":["고용촉진장려금","정규직","6개월","재도약"]},"recruit":{"group":"employer","icon":"search","title":"중장년 인재 추천","sub":"일할 사람이 필요한데 어디서 구할지 모르겠다면","badges":["사업주","무료"],"facts":[{"l":"비용","v":"무료"}],"sum":["{p}님, 센터에 구인을 의뢰하시면 중장년 인재를 추천받으실 수 있습니다.","직무와 근무 조건을 알려 주시면 컨설턴트가 경력에 맞는 분을 찾아 연결해 드립니다.","구인구직 만남의 날을 통해 직접 만나 보실 수도 있습니다."],"steps":[{"k":"w1","t":"구인 내용을 정리하십시오. 직무·근무지·임금·기간입니다."},{"k":"w2","t":"센터에 구인을 의뢰하십시오. 전자우편이나 전화로 하시면 됩니다."},{"k":"w3","t":"추천받은 인재와 만나 보십시오."}],"docs":["사업자등록증","구인신청서","근로조건 안내문"],"contacts":[{"n":"강원중장년내일센터(원주)","t":"033-735-0971","h":"전화로 확인"}],"myths":[{"q":"중장년은 새 기술을 배우기 어렵다","a":"경력과 직무를 함께 보면 다릅니다. 직무에 맞는 분을 찾아 드립니다."}],"basis":"고용24 중장년내일센터 서비스 소개","verify":"","limit":"","tags":["구인","인재추천","채용","만남의날"]},"retirement":{"group":"common","icon":"calendar","title":"정년·계속고용","sub":"정년이 언제인지, 계속 일할 수 있는지 궁금하다면","badges":["60세 이상","계속고용"],"facts":[{"l":"법정 정년","v":"60세 이상"}],"sum":["{p}님, 정년은 60세 이상으로 정해져 있습니다.","회사가 정년을 1년 이상 늘리거나 정년 뒤 다시 고용하는 제도를 둘 수 있습니다.","회사에 그런 제도가 없다면, 사업주가 장려금을 받아 시작할 수 있습니다."],"steps":[{"k":"w1","t":"취업규칙에서 정년과 재고용 조항을 확인하십시오."},{"k":"w2","t":"회사에 계속고용 제도를 문의하십시오."},{"k":"w3","t":"해당되면 센터나 관서에 장려금 안내를 요청하십시오."}],"docs":["근로계약서","취업규칙 사본"],"contacts":[{"n":"고용노동부 고객상담센터","t":"1350","h":"평일 09~18시"},{"n":"강원중장년내일센터(원주)","t":"033-735-0971","h":"전화로 확인"}],"myths":[{"q":"정년이 지나면 무조건 그만둬야 한다","a":"정년은 회사가 정한 나이이고, 계속고용·재고용 제도를 두면 더 일하실 수 있습니다."},{"q":"장려금은 근로자가 받는다","a":"고령자 계속고용장려금·고용지원금·고용촉진장려금은 사업주에게 지급됩니다. 근로자에게 직접 주는 돈이 아닙니다."}],"basis":"고령자고용법 제19조 · 고용노동부 고시 제2025-115호","verify":"회사의 취업규칙과 계약이 기준입니다.","limit":"","tags":["정년","60세","재고용","계속고용"]}},"groups":{"jobseeker":"구직자","employer":"사업주","common":"함께 보기"},"stepsK":{"w1":"이번 주","w2":"다음 주","w3":"그다음에"},"center":{"kicker":"센터와 창구","title":"강원에서 만나실 곳","lead":"원주 본센터와 가까운 고용복지+센터 창구에서 상담하실 수 있습니다.","mainTitle":"강원중장년내일센터","mainAddr":"강원 원주시 남원로 528, 2층 (단구동, KT링커스빌딩)","mainTel":"033-735-0971","mainNote":"40세 이상 무료 · 1:1 상담 · 생애경력설계 · 전직지원 · 재도약 · 산업별 특화(의료기기)","deskTitle":"가까운 중장년 전담창구","desks":[{"n":"춘천고용복지+센터 (2층)","a":"춘천시 퇴계농공로 9","t":"033-250-1958"},{"n":"강릉고용복지+센터 (2층)","a":"강릉시 강릉대로 176","t":"033-610-1929"},{"n":"속초고용복지+센터 (3층)","a":"속초시 동해대로 4178","t":"033-630-1935"}],"callTitle":"전화 한 통으로 시작하실 때","callBody":"고용노동부 고객상담센터 1350 · 평일 09~18시. 실업급여, 퇴직금, 장려금, 훈련을 한 번에 물어보실 수 있습니다.","hoursNote":"센터 운영시간과 예약 방법은 공개 자료에 없습니다. 전화로 확인하십시오.","jeongseon":"강릉의 중장년내일센터(희망리본)는 고용24에 원주와 같은 번호로 적혀 있어 확인이 필요합니다. 강릉 창구 033-610-1929를 이용하십시오."},"res":{"sumTitle":"요약 3줄","stepsTitle":"지금 하실 일 3단계","docsTitle":"준비물","contactTitle":"문의처","mythTitle":"자주 하는 오해","verifyTitle":"센터에서 확인하실 것","limitTitle":"지금 조건에서 먼저 확인하실 것","notice":"자격과 금액의 최종 판단은 고용센터·국민연금공단·국민건강보험공단 등 해당 기관에서 합니다. 이 페이지는 안내를 돕는 도구입니다.","copyAll":"전체 복사","copyOk":"복사했습니다. 카카오톡·문자에 그대로 붙여넣으십시오.","print":"A4로 인쇄","nameNote":"○○ 자리에 상담하시는 분의 성함을 손으로 적으십시오. 이름은 받지 않습니다."}}</script>
+<script>
+var D = JSON.parse(document.getElementById('data').textContent);
+var CARDS = D.cards, GROUPS = D.groups, STEPS = D.stepsK;
+var ids = Object.keys(CARDS);
+var cur = null, filter = 'all', q = '';
+
+function el(i){ return document.getElementById(i); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+/* filters */
+var fw = el('filters');
+[['all','전체 '+ids.length],['jobseeker',D.groups.jobseeker],['employer',D.groups.employer],['common',D.groups.common]].forEach(function(f){
+  var b=document.createElement('button');
+  b.type='button'; b.className='btn sm'; b.textContent=f[1]; b.dataset.k=f[0];
+  b.setAttribute('aria-pressed', f[0]==='all');
+  b.addEventListener('click', function(){
+    filter=f[0];
+    [].forEach.call(fw.children,function(x){x.setAttribute('aria-pressed', x.dataset.k===filter);});
+    drawCards();
+  });
+  fw.appendChild(b);
+});
+
+function drawCards(){
+  var g=el('cardGrid'); g.innerHTML='';
+  ids.forEach(function(id){
+    var c=CARDS[id];
+    if(filter!=='all' && c.group!==filter) return;
+    if(q && (c.title+' '+c.sub+' '+(c.tags||[]).join(' ')).toLowerCase().indexOf(q)<0) return;
+    var b=document.createElement('button');
+    b.type='button'; b.className='pick';
+    b.innerHTML='<span>'+esc(c.title)+'</span><small>'+esc(c.sub)+'</small>';
+    b.addEventListener('click', function(){ openCard(id); });
+    g.appendChild(b);
+  });
+  if(!g.children.length){ g.innerHTML='<p class="mini">찾는 카드가 없습니다. 다른 말로 찾아보시거나 아래 ‘센터와 창구’의 번호로 문의하십시오.</p>'; }
+}
+el('q').addEventListener('input', function(){ q=this.value.trim().toLowerCase(); drawCards(); });
+drawCards();
+
+/* placeholder fill */
+function fill(t, c){
+  var age=el('fAge').value, ins=el('fIns').value;
+  return String(t)
+    .replace(/\{p\}/g,'○○')
+    .replace(/\{age\}/g, age || '연령')
+    .replace(/\{ins\}/g, ins || '확인 필요')
+    .replace(/\{days\}/g,'정해진 기간');
+}
+
+function openCard(id){
+  cur = id;
+  el('out').hidden=false;
+  render();
+  el('out').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function render(){
+  if(!cur) return;
+  var c=CARDS[cur], h='';
+  h+='<p class="head">'+esc(c.title)+'</p>';
+  h+='<p class="lead">'+fill(c.sum[0],c)+'</p>';
+  h+='<h3>요약</h3><ul>';
+  c.sum.slice(1).forEach(function(s){ h+='<li>'+fill(s,c)+'</li>'; });
+  h+='</ul>';
+  h+='<h3>지금 하실 일</h3>';
+  c.steps.forEach(function(st,i){
+    h+='<div class="step"><div class="n">'+(i+1)+'</div><div class="t"><b>'+(STEPS[st.k]||'')+'</b><span>'+fill(st.t,c)+'</span></div></div>';
+  });
+  h+='<h3>준비물</h3><p>'+c.docs.map(esc).join(' · ')+'</p>';
+  h+='<h3>문의처</h3>';
+  c.contacts.forEach(function(ct){
+    h+='<div class="kv"><b>'+esc(ct.n)+'</b><span>'+(ct.t?esc(ct.t)+' ':'')+esc(ct.h||'')+'</span></div>';
+  });
+  if(c.myths && c.myths.length){
+    h+='<h3>자주 하는 오해</h3>';
+    c.myths.forEach(function(m){ h+='<p><b>Q. '+esc(m.q)+'</b><br>'+esc(m.a)+'</p>'; });
+  }
+  h+='<h3>확인하실 것</h3>';
+  if(c.verify) h+='<p>'+esc(c.verify)+'</p>';
+  if(c.limit) h+='<p class="mini">※ '+esc(c.limit)+'</p>';
+  if(c.basis) h+='<p class="mini">근거: '+esc(c.basis)+'</p>';
+  el('notice').innerHTML=h;
+  el('copyPanel').hidden=true;
+}
+['fAge','fSit','fIns','fWant'].forEach(function(k){ el(k).addEventListener('change', render); });
+
+/* copy */
+function plain(){
+  if(!cur) return '';
+  var c=CARDS[cur], t=c.title+'\n\n';
+  c.sum.forEach(function(s){ t+=fill(s,c)+'\n'; });
+  t+='\n[지금 하실 일]\n';
+  c.steps.forEach(function(st,i){ t+=(i+1)+'. '+fill(st.t,c)+'\n'; });
+  t+='\n[준비물] '+c.docs.join(', ')+'\n';
+  t+='\n[문의처]\n';
+  c.contacts.forEach(function(ct){ t+='- '+ct.n+' '+(ct.t||'')+' '+(ct.h||'')+'\n'; });
+  return t;
+}
+el('copyBtn').addEventListener('click', function(){
+  var t=plain();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){alert('복사했습니다. 카카오톡·문자에 붙여넣으십시오.');}, fallback);
+  } else fallback();
+  function fallback(){ el('copyPanel').hidden=false; el('copyArea').value=t; el('copyArea').select(); }
+});
+el('printBtn').addEventListener('click', function(){ window.print(); });
+el('closeBtn').addEventListener('click', function(){ el('out').hidden=true; cur=null; });
+
+/* checklist */
+var CK = [
+ '나이와 퇴직 시기를 확인했다 (만 40세 이상인지)',
+ '지금 구직 중인지, 재직 중인지 정리했다',
+ '고용보험 가입기간을 대략이라도 확인했다',
+ '받고 싶은 도움을 한 가지로 정했다 (경력 정리·훈련·지원금·일자리)',
+ '최근에 한 일을 세 줄로 적어 왔다',
+ '이력서가 있으면 파일이나 사본을 준비했다',
+ '신분증을 챙겼다',
+ '급여명세서·통장 내역처럼 경력을 보여 줄 자료가 있다',
+ '상담받을 수 있는 요일과 시간을 정했다',
+ '묻고 싶은 것을 세 가지 적었다'
+];
+var ck=el('ckList');
+CK.forEach(function(t,i){
+  var l=document.createElement('label'); l.className='chk';
+  l.innerHTML='<input type="checkbox" data-i="'+i+'"><span>'+esc(t)+'</span>';
+  ck.appendChild(l);
+  l.querySelector('input').addEventListener('change', count);
+});
+function count(){
+  var n=[].filter.call(ck.querySelectorAll('input'),function(x){return x.checked;}).length;
+  el('ckBar').style.width=(n*10)+'%';
+  el('ckCount').textContent=n+' / 10 확인';
+}
+</script>
+</body>
+</html>
